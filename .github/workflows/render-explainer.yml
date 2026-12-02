@@ -1,0 +1,174 @@
+name: Render explainer video
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Existing folder under videos/ (e.g. lora, muon, shampoo)'
+        required: true
+        default: lora
+        type: string
+      quality:
+        description: 'Video quality'
+        required: true
+        default: m
+        type: choice
+        options:
+          - l
+          - m
+          - h
+          - k
+      narration:
+        description: 'Voiceover engine'
+        required: true
+        default: kokoro
+        type: choice
+        options:
+          - kokoro
+          - silent
+      voice:
+        description: 'Kokoro voice'
+        required: true
+        default: am_michael
+        type: choice
+        options:
+          - am_michael
+          - bm_george
+          - af_heart
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      TOPIC: ${{ inputs.topic }}
+      QUALITY: ${{ inputs.quality }}
+      TTS: ${{ inputs.narration }}
+      EXPLAINER_VOICE: ${{ inputs.voice }}
+      PYTHONUNBUFFERED: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Validate topic
+        shell: bash
+        run: |
+          mkdir -p diagnostics
+          if [[ ! "$TOPIC" =~ ^[a-zA-Z][a-zA-Z0-9_]*$ ]]; then
+            echo "Use a valid Python package name as the topic." >&2
+            exit 1
+          fi
+          test -f "videos/$TOPIC/scenes.py"
+          test -f "videos/$TOPIC/narration.py"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config libcairo2-dev libpango1.0-dev \
+            ffmpeg libsndfile1 espeak-ng libespeak-ng1 \
+            texlive-latex-base texlive-latex-extra texlive-fonts-recommended \
+            texlive-science dvisvgm fonts-liberation fontconfig
+          fc-cache -f
+          ffmpeg -version | head -n 1
+          latex --version | head -n 1
+          dvisvgm --version
+
+      - name: Install Python dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install -r requirements.txt
+          .venv/bin/python -m pip freeze > diagnostics/requirements-resolved.txt
+          .venv/bin/manim --version
+
+      - name: Apply Linux font fallback
+        run: |
+          # Keep upstream's font preference on other platforms; adapt only this checkout.
+          sed -i 's/FONT = "Helvetica Neue"/FONT = "Liberation Sans"/' explainer/style.py
+
+      - name: Cache local Kokoro models
+        if: inputs.narration == 'kokoro'
+        uses: actions/cache@v4
+        with:
+          path: voiceover/models
+          key: kokoro-onnx-model-files-v1.0
+
+      - name: Download Kokoro voice models
+        if: inputs.narration == 'kokoro'
+        run: |
+          mkdir -p voiceover/models
+          for file in kokoro-v1.0.onnx voices-v1.0.bin; do
+            if [[ ! -s "voiceover/models/$file" ]]; then
+              curl --fail --location --retry 3 \
+                "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$file" \
+                -o "voiceover/models/$file.tmp"
+              mv "voiceover/models/$file.tmp" "voiceover/models/$file"
+            fi
+          done
+
+      - name: Render and assemble video
+        shell: bash
+        run: |
+          set -o pipefail
+          /usr/bin/time -v .venv/bin/python -m explainer.build "$TOPIC" -q "$QUALITY" --tts "$TTS" 2>&1 | tee diagnostics/render.log
+
+      - name: Verify video and write report
+        shell: bash
+        run: |
+          case "$QUALITY" in
+            l) resolution=480p15 ;;
+            m) resolution=720p30 ;;
+            h) resolution=1080p60 ;;
+            k) resolution=2160p60 ;;
+          esac
+          video="videos/$TOPIC/output/${TOPIC}_${resolution}.mp4"
+          subtitles="${video%.mp4}.srt"
+          test -s "$video"
+          test -s "$subtitles"
+          ffprobe -v error -show_format -show_streams -of json "$video" > diagnostics/video-info.json
+          {
+            echo "## Render results"
+            echo "- Topic: $TOPIC"
+            echo "- Quality: $resolution"
+            echo "- Narration: $TTS ($EXPLAINER_VOICE)"
+            echo "- Output: $video"
+            echo "- Size: $(du -h "$video" | cut -f1)"
+            echo "- Duration (seconds): $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$video")"
+            echo "- Layout audit messages: $(grep -Ec 'OVERLAP|OFF-FRAME' diagnostics/render.log || true)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload finished video
+        uses: actions/upload-artifact@v4
+        with:
+          name: explainer-${{ inputs.topic }}-${{ inputs.quality }}-${{ inputs.narration }}
+          path: |
+            videos/${{ inputs.topic }}/output/${{ inputs.topic }}_*.mp4
+            videos/${{ inputs.topic }}/output/${{ inputs.topic }}_*.srt
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            diagnostics/
+            media/**/Tex/*.log
+          if-no-files-found: warn
+          retention-days: 7
