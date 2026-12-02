@@ -3,7 +3,6 @@
 Narration for `explainer.narration.NarratedScene`, using Kokoro-82M (local, free) through `kokoro-onnx`.
 
 ```bash
-cd /Users/shrey/3b1b
 .venv/bin/manim -ql videos/foo.py Scene                       # silent (default)
 EXPLAINER_TTS=kokoro .venv/bin/manim -qh videos/foo.py Scene  # real voice
 EXPLAINER_TTS=kokoro EXPLAINER_VOICE=bm_george EXPLAINER_SPEED=1.05 .venv/bin/manim ...
