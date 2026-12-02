@@ -65,7 +65,7 @@ def dots(p):
 
 def halos(p,w):
     # Circle area, not radius, is proportional to normalized weight.
-    return VGroup(*[Circle(radius=.52*np.sqrt(v),stroke_color=WEIGHT,stroke_width=2.0,
+    return VGroup(*[Circle(radius=.95*np.sqrt(v),stroke_color=WEIGHT,stroke_width=2.0,
         fill_color=WEIGHT,fill_opacity=.09).move_to(p(q)) for q,v in zip(P,w)])
 
 def grid(p,size,origin=(0,0),fill=True):
@@ -122,7 +122,7 @@ def cell_demo(n,side=2.5,weight=False):
         ps=[np.array([x,y,0]) for y in np.linspace(-.82,.82,4) for x in np.linspace(-.77,.77,3)]
     d=VGroup(*[Dot(q,radius=.09,color=grade(7 if n>1 else 1.2)) for q in ps])
     if weight:
-        r=VGroup(*[Circle(radius=.25/np.sqrt(n),color=WEIGHT,stroke_width=2).move_to(q) for q in ps])
+        r=VGroup(*[Circle(radius=.39/np.sqrt(n),color=WEIGHT,stroke_width=2).move_to(q) for q in ps])
     else: r=VGroup()
     return VGroup(b,r,d)
 
