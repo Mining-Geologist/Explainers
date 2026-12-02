@@ -22,12 +22,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 QUALITY_DIR = {"l": "480p15", "m": "720p30", "h": "1080p60", "k": "2160p60"}
+SHORT_QUALITY = {"l": (270, 480, 15), "m": (720, 1280, 30), "h": (1080, 1920, 30), "k": (2160, 3840, 60)}
+
+def output_path(video, q, profile):
+    tag = QUALITY_DIR[q] if profile != "short" else "vertical_%dx%d_%dfps" % SHORT_QUALITY[q]
+    return ROOT / "videos" / video / "output" / f"{video}_{tag}.mp4"
 
 
-def render(video: str, scene: str, q: str, env: dict) -> Path:
+
+def render(video: str, scene: str, q: str, env: dict, profile: str = "landscape") -> Path:
     media = ROOT / "media" / video
-    cmd = [str(ROOT / ".venv/bin/manim"), f"-q{q}", "--media_dir", str(media),
-           str(ROOT / "videos" / video / "scenes.py"), scene]
+    cmd = [sys.executable, "-m", "manim"]
+    if profile == "short":
+        w, h, fps = SHORT_QUALITY[q]
+        cmd += ["--resolution", f"{w},{h}", "--fps", str(fps)]
+    else:
+        cmd += [f"-q{q}"]
+    cmd += ["--media_dir", str(media), str(ROOT / "videos" / video / "scenes.py"), scene]
     r = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
     for line in r.stderr.splitlines():
         if line.startswith("[layout]") or line.startswith("  OVERLAP") or line.startswith("  OFF-FRAME"):
@@ -35,7 +46,14 @@ def render(video: str, scene: str, q: str, env: dict) -> Path:
     if r.returncode != 0:
         print(r.stderr[-3000:])
         raise SystemExit(f"render failed: {scene}")
-    return media / "videos/scenes" / QUALITY_DIR[q] / f"{scene}.mp4"
+    if profile != "short":
+        return media / "videos/scenes" / QUALITY_DIR[q] / f"{scene}.mp4"
+    # Resolve by rendered dimensions, not by assumptions about Manim quality naming.
+    for candidate in sorted((media / "videos/scenes").glob(f"*/{scene}.mp4"), key=lambda p: p.stat().st_mtime, reverse=True):
+        info = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(candidate)], text=True).strip()
+        if info == f"{w},{h}":
+            return candidate
+    raise SystemExit(f"Missing native vertical clip: {scene} ({w}x{h})")
 
 
 def duration(p: Path) -> float:
@@ -83,15 +101,21 @@ def main():
     ap.add_argument("-q", default="m", choices=list(QUALITY_DIR))
     ap.add_argument("--tts", default="kokoro")
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--output-path", action="store_true", help="Print the expected final path and exit")
     args = ap.parse_args()
 
     env = {**os.environ, "EXPLAINER_TTS": args.tts}
-    order = importlib.import_module(f"videos.{args.video}.narration").SCENE_ORDER
+    spec = importlib.import_module(f"videos.{args.video}.narration")
+    order = spec.SCENE_ORDER
+    profile = getattr(spec, "FORMAT", "landscape")
+    if args.output_path:
+        print(output_path(args.video, args.q, profile).relative_to(ROOT))
+        return
     scenes = args.only or order
     clips = []
     for s in scenes:
         print(f"→ {s}", flush=True)
-        clips.append(render(args.video, s, args.q, env))
+        clips.append(render(args.video, s, args.q, env, profile))
     if args.only:
         return
 
@@ -111,7 +135,7 @@ def main():
         padded.append(p)
     lst = out_dir / "concat.txt"
     lst.write_text("".join(f"file '{c}'\n" for c in padded))
-    final = out_dir / f"{args.video}_{QUALITY_DIR[args.q]}.mp4"
+    final = output_path(args.video, args.q, profile)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
                     "-c", "copy", str(final)], check=True)
     for p in padded:
@@ -122,7 +146,10 @@ def main():
         offsets.append((c.with_suffix(".srt"), t))
         t += duration(c)
     merge_srt(offsets, final.with_suffix(".srt"))
-    print(f"\n✓ {final}  ({t / 60:.1f} min)\n✓ {final.with_suffix('.srt')}")
+    actual_duration = duration(final)
+    if profile == "short" and actual_duration > getattr(spec, "MAX_DURATION", 180):
+        raise SystemExit(f"Short exceeds maximum duration: {actual_duration:.2f}s; revise the narration, do not truncate.")
+    print(f"\n✓ {final}  ({actual_duration / 60:.1f} min)\n✓ {final.with_suffix('.srt')}")
 
 
 if __name__ == "__main__":

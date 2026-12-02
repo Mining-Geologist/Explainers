@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       topic:
-        description: 'Existing folder under videos/ (e.g. lora, muon, shampoo)'
+        description: 'Topic folder (normal_score_short automatically renders vertical)'
         required: true
         default: lora
         type: string
@@ -129,13 +129,8 @@ jobs:
       - name: Verify video and write report
         shell: bash
         run: |
-          case "$QUALITY" in
-            l) resolution=480p15 ;;
-            m) resolution=720p30 ;;
-            h) resolution=1080p60 ;;
-            k) resolution=2160p60 ;;
-          esac
-          video="videos/$TOPIC/output/${TOPIC}_${resolution}.mp4"
+          video="$(.venv/bin/python -m explainer.build "$TOPIC" -q "$QUALITY" --output-path)"
+          resolution="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$video" | tr ',' 'x')"
           subtitles="${video%.mp4}.srt"
           test -s "$video"
           test -s "$subtitles"
