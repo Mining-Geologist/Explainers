@@ -36,6 +36,24 @@ on:
           - bm_george
           - af_heart
 
+  workflow_call:
+    inputs:
+      topic:
+        required: true
+        type: string
+      quality:
+        required: false
+        default: h
+        type: string
+      narration:
+        required: false
+        default: kokoro
+        type: string
+      voice:
+        required: false
+        default: am_michael
+        type: string
+
 permissions:
   contents: read
 

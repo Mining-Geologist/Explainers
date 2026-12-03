@@ -1,0 +1,57 @@
+name: Render queued Short
+
+on:
+  push:
+    branches: [main]
+    paths: ['automation/render_request.json']
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    outputs:
+      topic: ${{ steps.request.outputs.topic }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate queued request
+        id: request
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python - <<'PY'
+          import ast, json, os, re
+          from pathlib import Path
+          request = json.loads(Path("automation/render_request.json").read_text())
+          topic = request["topic"]
+          if not isinstance(topic, str) or not re.fullmatch(r"[a-z][a-z0-9_]*_short", topic):
+              raise SystemExit("Invalid Short topic")
+          folder = Path("videos") / topic
+          for filename in ("scenes.py", "narration.py", "script.md"):
+              if not (folder / filename).is_file():
+                  raise SystemExit("Missing " + filename)
+          for p in folder.glob("*.py"):
+              ast.parse(p.read_text(), filename=str(p))
+          tree = ast.parse((folder / "narration.py").read_text())
+          constants = {}
+          for node in tree.body:
+              if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant):
+                  for target in node.targets:
+                      if isinstance(target, ast.Name):
+                          constants[target.id] = node.value.value
+          if constants.get("FORMAT") != "short" or constants.get("MAX_DURATION") != 180:
+              raise SystemExit("Missing native Short format or duration cap")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("topic=" + topic + "\n")
+          PY
+  render:
+    needs: validate
+    uses: ./.github/workflows/render-explainer.yml
+    with:
+      topic: ${{ needs.validate.outputs.topic }}
+      quality: h
+      narration: kokoro
+      voice: am_michael
