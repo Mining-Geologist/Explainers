@@ -85,11 +85,12 @@ class S3_Components(CheckedPortraitScene):
         self.add(h,g,d,l)
         with self.beat(n[0],"PC1 and PC2 are perpendicular"):
             self.play(Create(b))
-            self.play(FadeIn(sub("PC1",2.38,S.YELLOW),sub("PC2",-1.62,S.TEAL)))
+            pc1=sub("PC1",2.38,S.YELLOW);pc2=sub("PC2",-1.62,S.TEAL)
+            self.play(FadeIn(pc1),FadeIn(pc2))
         with self.beat(n[1],"Rotate into the new basis"):
             self.play(Rotate(g,-theta,about_point=O),Rotate(d,-theta,about_point=O),Rotate(l,-theta,about_point=O),Rotate(b,-theta,about_point=O),run_time=3)
         with self.beat(n[2],"Variance explained"):
-            self.play(FadeOut(*[m for m in list(self.mobjects) if isinstance(m,Text) and -2<m.get_center()[1]<2.6]))
+            self.play(FadeOut(pc1),FadeOut(pc2))
             self.play(FadeIn(card("PC1: 96%",-1.5,S.YELLOW,30)))
             self.play(FadeIn(card("PC2: 4%",-2.1,S.TEAL,28)))
 
@@ -100,13 +101,15 @@ class S4_Compress(CheckedPortraitScene):
         self.add(h,g,d,l,b)
         with self.beat(n[0],"Keep PC1, discard PC2"):
             self.play(FadeOut(b,g),Transform(d,cloud(np.column_stack([t,np.zeros(len(t))]),S.YELLOW)),run_time=3)
-            self.play(FadeIn(card("96% variance retained",-1.45,S.YELLOW,29)))
+            retained=card("96% variance retained",-1.45,S.YELLOW,29)
+            self.play(FadeIn(retained))
         with self.beat(n[1],"Works in higher dimensions"):
-            self.play(FadeOut(d,l,*[m for m in list(self.mobjects) if isinstance(m,VGroup) and m.get_center()[1]<-1]))
+            self.play(FadeOut(d),FadeOut(l),FadeOut(retained))
             bars=VGroup(*[Rectangle(width=w,height=.20,fill_color=S.TEAL if i else S.YELLOW,fill_opacity=.9,stroke_width=0).move_to([-.12,.95-i*.33,0]) for i,w in enumerate([2.8,1.6,.85,.45,.25])])
             self.play(LaggedStart(*[GrowFromCenter(x) for x in bars],lag_ratio=.15))
-            self.play(FadeIn(sub("Illustrative variance spectrum",-1.2,S.GREY)))
+            spectrum=sub("Illustrative variance spectrum",-1.2,S.GREY)
+            self.play(FadeIn(spectrum))
         with self.beat(n[2],"PCA preserves variance, not everything"):
-            self.play(FadeOut(bars,*[m for m in list(self.mobjects) if isinstance(m,Text) and -2<m.get_center()[1]<0]))
+            self.play(FadeOut(bars),FadeOut(spectrum))
             self.play(FadeIn(card("Principal Component Analysis",.55,S.YELLOW,29)))
             self.play(FadeIn(sub("Fewer coordinates. Less complexity.",-.45,S.TEAL)))
