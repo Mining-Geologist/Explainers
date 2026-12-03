@@ -25,7 +25,56 @@ def make(source,output):
     centered("VISUAL CURIOSITY",155,850,44,cyan)
     for i,s in enumerate(lines):centered(s,355+i*145,920,118,white if i==0 else gold)
     motif=spec.get("motif","chart")
-    if motif=="audio":
+    topic=Path(source).parent.name
+    artwork=spec.get("artwork")
+    if artwork:
+        # Coordinates are normalized to the central artwork area.
+        def xy(p):return (150+780*p[0],730+690*p[1])
+        palette={"blue":cyan,"gold":gold,"white":white,"muted":"#68818b"}
+        for item in artwork:
+            c=palette[item["color"]];kind=item["type"]
+            if kind=="line":d.line([xy(p) for p in item["points"]],fill=c,width=int(item.get("width",7)))
+            elif kind=="dot":
+                x,y=xy(item["at"]);r=int(item.get("radius",18));d.ellipse((x-r,y-r,x+r,y+r),fill=c)
+            elif kind=="box":
+                x,y=xy(item["from"]);xx,yy=xy(item["to"]);d.rounded_rectangle((x,y,xx,yy),radius=12,outline=c,width=6)
+            elif kind=="text":
+                x,y=xy(item["at"]);d.text((x,y),item["text"],font=font(int(item.get("size",45))),fill=c,anchor="mm")
+            else:raise ValueError("Unknown artwork primitive")
+    elif topic=="kmeans_clustering_short":
+        for cx,cy,col in [(320,900,cyan),(760,930,gold),(530,1250,"#f08cae")]:
+            d.ellipse((cx-125,cy-125,cx+125,cy+125),outline=col,width=4)
+            for i in range(11):
+                a=i*2.4;rr=35+7*i;x=cx+rr*math.cos(a);y=cy+rr*math.sin(a);d.ellipse((x-12,y-12,x+12,y+12),fill=col)
+            d.line((cx-25,cy,cx+25,cy),fill=white,width=8);d.line((cx,cy-25,cx,cy+25),fill=white,width=8)
+    elif topic=="hundred_prisoners_loop_short":
+        for i in range(10):
+            a=2*math.pi*i/10;x=540+285*math.cos(a);y=1060+285*math.sin(a)
+            b=2*math.pi*(i+1)/10;xx=540+285*math.cos(b);yy=1060+285*math.sin(b)
+            d.line((x,y,xx,yy),fill=cyan,width=8)
+        for i in range(10):
+            a=2*math.pi*i/10;x=540+285*math.cos(a);y=1060+285*math.sin(a)
+            d.rounded_rectangle((x-48,y-48,x+48,y+48),radius=12,fill="#163344",outline=gold,width=5);d.text((x,y),str(i+1),font=font(43),fill=white,anchor="mm")
+        centered("FOLLOW THE LOOP",1060,420,46,gold)
+    elif topic=="eight_balls_two_weighings_short":
+        d.line((230,1060,850,990),fill=gold,width=12);d.polygon([(540,1025),(460,1320),(620,1320)],outline=cyan,width=8)
+        for cx,cy in [(300,1120),(780,1050)]:
+            d.line((cx,cy-100,cx-110,cy+80,cx+110,cy+80,cx,cy-100),fill=cyan,width=5)
+            for i in range(3):d.ellipse((cx-85+i*60,cy+15,cx-35+i*60,cy+65),fill=gold if cx==780 and i==1 else white)
+        for x in (490,590):d.ellipse((x-28,800,x+28,856),fill=white)
+    elif topic=="gradient_boosting_short":
+        for i in range(3):
+            y=810+i*210;d.rounded_rectangle((180,y,420,y+135),radius=20,outline=cyan,width=6);d.text((300,y+67),f"TREE {i+1}",font=font(40),fill=white,anchor="mm")
+            d.line((420,y+67,680,1080),fill=gold,width=7)
+        d.ellipse((680,980,880,1180),outline=gold,width=9);d.text((780,1080),"+",font=font(100),fill=gold,anchor="mm")
+    elif topic=="random_forest_short":
+        for i in range(3):
+            x=280+i*260
+            for a,b,c,e in [(x,810,x-75,960),(x,810,x+75,960),(x-75,960,x-105,1110),(x-75,960,x-45,1110),(x+75,960,x+45,1110),(x+75,960,x+105,1110)]:d.line((a,b,c,e),fill=cyan,width=7)
+            for xx,yy in [(x,810),(x-75,960),(x+75,960),(x-105,1110),(x-45,1110),(x+45,1110),(x+105,1110)]:d.ellipse((xx-19,yy-19,xx+19,yy+19),fill=gold if yy==1110 else cyan)
+            d.line((x,1160,540,1320),fill=white,width=5)
+        centered("VOTE",1370,600,65,gold)
+    elif motif=="audio":
         for cx,col in [(345,cyan),(735,gold)]:
             for r in (210,174,138,96):d.ellipse((cx-r,1030-r,cx+r,1030+r),outline=col,width=5)
             d.ellipse((cx-34,996,cx+34,1064),fill=col)

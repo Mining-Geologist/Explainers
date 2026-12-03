@@ -1,0 +1,21 @@
+name: Refresh existing custom Shorts thumbnails
+on:
+  push:
+    branches: [main]
+    paths: ['automation/thumbnail_refresh.json']
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow google-api-python-client google-auth
+      - run: python -m tools.refresh_thumbnails
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}

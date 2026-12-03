@@ -43,6 +43,7 @@ jobs:
               meta=json.loads((folder/"metadata.json").read_text())
               assert meta["title"] and meta["description"] and meta["tags"] and meta["thumbnail"]["headline"]
               assert meta["thumbnail"]["motif"] in ("audio","boosting","forest","geometry","space","network","puzzle","wave","chart","atom")
+              assert isinstance(meta["thumbnail"].get("artwork"),list) and meta["thumbnail"]["artwork"],"Unique thumbnail artwork required"
               topics.append(topic)
           assert 1<=len(topics)<=3,"Expected one to three new requests"
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("topics="+json.dumps(topics)+"\n")
