@@ -2,27 +2,27 @@ FORMAT = "short"
 MAX_DURATION = 180
 NARRATION = {
     "S1_Rumor": [
-        "Last weekend, a rumor spread that artificial intelligence had broken RSA, one of the mathematical systems used to secure the internet. But did it really happen?",
-        "To understand the actual breakthrough, we need to look at a simple puzzle. What happens when you multiply two prime numbers together?"
+        "Last weekend, a rumor spread that AI had broken RSA, a mathematical system used to secure the internet. Did it really happen?",
+        "To understand what actually happened, start with a simple multiplication puzzle."
     ],
     "S2_PrimePuzzle": [
-        "A prime number has no positive divisors except one and itself. Take seven and eleven. Multiply them, and we get seventy-seven. We can arrange seventy-seven tiles into seven rows of eleven.",
-        "Now hide the two numbers. You only see seventy-seven. Which two primes created it? For a small number, this is easy. But with hundreds of digits, finding the factors becomes a fundamentally difficult computational problem.",
-        "RSA uses that asymmetry. The public key contains a large product of primes. The secret key depends on information about those primes. Multiplication is easy; recovering the factors of a properly generated large key is hard."
+        "A prime number has only two positive divisors: one and itself. Multiply seven by eleven. We get seventy-seven tiles, in seven rows of eleven.",
+        "Hide the two numbers. Which primes produced seventy-seven? Easy here, but finding factors of a number hundreds of digits long can be extremely difficult.",
+        "RSA exploits that asymmetry. The public key contains a large product of primes. The secret key depends on those primes. Multiplication is easy; recovering the factors is hard."
     ],
     "S3_AICompute": [
-        "In September, researcher Stephen Weis reported factoring a public challenge number called RSA eight ninety-six with Claude's assistance. That is a number with two hundred and seventy digits.",
-        "Claude helped adapt existing factoring software to graphics processors and coordinate the computation. Imagine dividing a huge task into many pieces and distributing those pieces across a fleet of machines.",
-        "At its peak, the project used two thousand and forty-eight graphics processors. Over ten days, the total work was equivalent to roughly thirty years on one graphics processor. It was impressive engineering, not a fundamentally faster factoring algorithm."
+        "On September nineteenth, Stephen Weis factored a public challenge called RSA eight ninety-six with Claude's help. That's a two hundred and seventy digit number.",
+        "Claude adapted existing factoring software to graphics processors and coordinated the computation, distributing work across a fleet of machines.",
+        "At peak, two thousand and forty-eight graphics processors worked on the project. Over ten days, they used roughly thirty GPU-years of computation. Impressive engineering, not a fundamentally faster factoring algorithm."
     ],
     "S4_Scale": [
-        "Now compare the result with RSA twenty forty-eight. Each little square here represents sixty-four bits. The September challenge has fourteen squares, while a modern twenty forty-eight bit modulus has thirty-two.",
-        "That does not mean it is only twice as hard. Factoring difficulty grows nonlinearly with size. The researcher explicitly said his result did not break deployed twenty forty-eight bit keys."
+        "Compare this with RSA twenty forty-eight. Each square represents sixty-four bits. Fourteen squares for the September challenge, thirty-two for a modern key.",
+        "Factoring difficulty grows nonlinearly with size. The researcher explicitly said this result does not break deployed twenty forty-eight bit keys."
     ],
     "S5_ActualNews": [
-        "Then came the November announcement. This time Anthropic published theoretical results about a different family of mathematical problems, called lattices. Imagine a repeating grid of points, but in hundreds of dimensions instead of two.",
-        "One result improves a theoretical quantum algorithm at very large problem sizes. At practical sizes, it is still slower than existing methods. Independent experts say it does not break the deployed post-quantum standards.",
-        "So as of December second, there is no verified break of RSA twenty forty-eight. The real story is that AI is becoming a powerful tool for cryptographic research. That is important enough without the rumor."
+        "November's announcement was about different mathematics: lattices. Imagine a repeating grid of points, but in many dimensions rather than two.",
+        "Anthropic found a theoretical quantum algorithm that improves on existing methods at extremely large problem sizes. It is still slower at practical sizes. The deployed post-quantum standards are not broken by this result.",
+        "As of December second, there is no verified RSA twenty forty-eight break. The real story is that AI is becoming a powerful cryptographic research tool. That matters without the rumor."
     ]
 }
 SCENE_ORDER = list(NARRATION)
