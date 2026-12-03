@@ -173,6 +173,15 @@ jobs:
             ffmpeg -v error -y -i "$video" -vf "fps=1/4,scale=180:-2,tile=4x4:padding=4:margin=4:color=black" -q:v 3 diagnostics/contact-sheet-%02d.jpg
           fi
 
+      - name: Prepare metadata and thumbnail
+        run: |
+          folder="videos/$TOPIC"
+          if [[ -f "$folder/metadata.json" ]]; then
+            .venv/bin/python -m pip install Pillow
+            .venv/bin/python -m explainer.thumbnail "$folder/metadata.json" "$folder/output/thumbnail.jpg"
+            cp "$folder/metadata.json" "$folder/output/metadata.json"
+          fi
+
       - name: Upload finished video
         uses: actions/upload-artifact@v4
         with:
@@ -180,6 +189,8 @@ jobs:
           path: |
             videos/${{ inputs.topic }}/output/${{ inputs.topic }}_*.mp4
             videos/${{ inputs.topic }}/output/${{ inputs.topic }}_*.srt
+            videos/${{ inputs.topic }}/output/metadata.json
+            videos/${{ inputs.topic }}/output/thumbnail.jpg
           if-no-files-found: error
           retention-days: 7
           compression-level: 0

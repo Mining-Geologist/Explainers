@@ -1,0 +1,24 @@
+{
+  "title": "How Does Spotify Find Your Audio Twin? The Math Explained #Shorts",
+  "description": "Spotify Wrapped 2026 introduced Audio Twin, matching eligible listeners across countries through distinctive musical tastes. Discover how listening profiles can become vectors, how cosine similarity compares their direction, and why shared unusual favorites matter. Our numerical example is illustrative, not Spotify’s proprietary matching formula.\n\nSources (December 2, 2026):\nhttps://newsroom.spotify.com/2026-12-02/wrapped-audio-twin/\nhttps://newsroom.spotify.com/2026-12-02/wrapped-explained-listening-receipts/\n\nVisual Curiosity — original educational animation with AI-assisted narration.\n\n#SpotifyWrapped #AudioTwin #Math #Shorts",
+  "tags": [
+    "Spotify Wrapped 2026",
+    "Spotify Audio Twin",
+    "Audio Twin explained",
+    "cosine similarity",
+    "recommendation algorithms",
+    "music recommendation",
+    "math animation",
+    "visual curiosity"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "thumbnail": {
+    "headline": [
+      "FIND YOUR",
+      "MUSIC TWIN"
+    ],
+    "subtitle": "The math behind the match",
+    "motif": "audio"
+  }
+}
