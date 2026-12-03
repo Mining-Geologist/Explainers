@@ -24,13 +24,42 @@ def make(source,output):
     d.rounded_rectangle((62,70,1018,1850),radius=45,outline="#1d4d59",width=4)
     centered("VISUAL CURIOSITY",155,850,44,cyan)
     for i,s in enumerate(lines):centered(s,355+i*145,920,118,white if i==0 else gold)
-    # Two stylized audio records, overlapping waveforms and matching vector directions.
-    for cx,col in [(345,cyan),(735,gold)]:
-        for r in (210,174,138,96):d.ellipse((cx-r,1030-r,cx+r,1030+r),outline=col,width=5)
-        d.ellipse((cx-34,996,cx+34,1064),fill=col)
-    for i,col in enumerate((cyan,gold)):
-        pts=[(95+j*3,1315+45*i+int(65*math.sin(j*.115+i*.75)*math.sin(j*.018)**2)) for j in range(297)]
-        d.line(pts,fill=col,width=7)
+    motif=spec.get("motif","chart")
+    if motif=="audio":
+        for cx,col in [(345,cyan),(735,gold)]:
+            for r in (210,174,138,96):d.ellipse((cx-r,1030-r,cx+r,1030+r),outline=col,width=5)
+            d.ellipse((cx-34,996,cx+34,1064),fill=col)
+        for i,col in enumerate((cyan,gold)):
+            pts=[(95+j*3,1315+45*i+int(65*math.sin(j*.115+i*.75)*math.sin(j*.018)**2)) for j in range(297)]
+            d.line(pts,fill=col,width=7)
+    elif motif in ("boosting","chart"):
+        d.line([(145,730),(145,1370),(940,1370)],fill="#44606c",width=5)
+        pts=[(175,1260),(300,1170),(425,1195),(550,1010),(675,1060),(800,875),(925,770)]
+        for x,y in pts:d.ellipse((x-13,y-13,x+13,y+13),fill=gold)
+        d.line([(175,1120),(425,1120),(425,1000),(675,1000),(675,825),(925,825)],fill=cyan,width=14)
+        for x,y in pts:d.line((x,y,x,1120 if x<425 else 1000 if x<675 else 825),fill="#315363",width=4)
+    elif motif in ("forest","network"):
+        for j in range(3):
+            cx=255+j*285
+            for x,y,xx,yy in [(cx,805,cx-72,965),(cx,805,cx+72,965),(cx-72,965,cx-110,1115),(cx-72,965,cx-32,1115),(cx+72,965,cx+32,1115),(cx+72,965,cx+110,1115)]:
+                d.line((x,y,xx,yy),fill=cyan,width=7)
+            for x,y in [(cx,805),(cx-72,965),(cx+72,965),(cx-110,1115),(cx-32,1115),(cx+32,1115),(cx+110,1115)]:
+                d.ellipse((x-20,y-20,x+20,y+20),fill=gold if y==1115 else cyan)
+            d.line((cx,1165,540,1320),fill="#68818b",width=5)
+        d.ellipse((493,1273,587,1367),fill=gold)
+    elif motif in ("geometry","puzzle"):
+        for i in range(4):
+            for j in range(4):
+                x=250+i*147;y=780+j*147
+                d.rounded_rectangle((x,y,x+125,y+125),radius=12,outline=cyan if (i+j)%3 else gold,width=8)
+    elif motif in ("space","atom"):
+        for r in (115,220,310):d.ellipse((540-r,1050-r,540+r,1050+r),outline=cyan,width=5)
+        d.ellipse((450,960,630,1140),fill=gold)
+        d.ellipse((740,975,800,1035),fill=cyan)
+    else:
+        for j,col in enumerate((cyan,gold)):
+            pts=[(120+i*4,1050+int((145-j*55)*math.sin(i*.045+j*1.3))) for i in range(211)]
+            d.line(pts,fill=col,width=10)
     centered(str(spec["subtitle"]),1545,905,49,white,False)
     centered("MATH  •  SCIENCE  •  AI",1740,850,39,cyan)
     im.save(output,"JPEG",quality=92,optimize=True)
