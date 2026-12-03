@@ -1,0 +1,21 @@
+{
+  "title": "Support Vector Machines Explained Visually #Shorts",
+  "description": "An original visual explanation of SVM margins, support vectors and a quadratic feature lift. The hard-margin example uses separable synthetic data; soft margins allow violations. Reference: https://scikit-learn.org/stable/modules/svm.html\n\n#SVM #MachineLearning #DataScience #Shorts",
+  "tags": [
+    "support vector machine",
+    "SVM explained",
+    "kernel trick",
+    "machine learning",
+    "classification"
+  ],
+  "thumbnail": {
+    "headline": [
+      "SVM",
+      "FIND THE MARGIN"
+    ],
+    "subtitle": "Machine learning visually",
+    "motif": "chart"
+  },
+  "categoryId": "27",
+  "defaultLanguage": "en"
+}
