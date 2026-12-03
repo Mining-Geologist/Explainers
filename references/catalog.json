@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "policy": "Reference noncommercial works for high-level techniques only; independently implement. Do not copy code/assets. Candidates remain unreviewed until rendered and approved.",
+  "entries": [
+    {
+      "id": "prime_spirals",
+      "category": "number_theory",
+      "source": "https://github.com/3b1b/videos/blob/master/_2019/spirals.py",
+      "license": "CC BY-NC-SA 4.0",
+      "use": "reference_only",
+      "techniques": [
+        "progressive reveal",
+        "scale transitions",
+        "highlight groups"
+      ]
+    },
+    {
+      "id": "manim_gallery",
+      "category": "general",
+      "source": "https://docs.manim.community/en/stable/examples.html",
+      "use": "API reference",
+      "techniques": [
+        "Transform",
+        "MoveAlongPath",
+        "LaggedStart"
+      ]
+    },
+    {
+      "id": "tile_array",
+      "category": "geometry",
+      "source": "explainer/animation_blocks.py",
+      "implementation": "tile_array",
+      "license": "repository original",
+      "quality": "pending_render",
+      "aspect_ratios": [
+        "9:16"
+      ],
+      "used_in": [
+        "rsa_ai_short"
+      ]
+    },
+    {
+      "id": "bit_blocks",
+      "category": "geometry",
+      "source": "explainer/animation_blocks.py",
+      "implementation": "bit_blocks",
+      "license": "repository original",
+      "quality": "pending_render",
+      "aspect_ratios": [
+        "9:16"
+      ],
+      "used_in": [
+        "rsa_ai_short"
+      ]
+    },
+    {
+      "id": "chip",
+      "category": "geometry",
+      "source": "explainer/animation_blocks.py",
+      "implementation": "chip",
+      "license": "repository original",
+      "quality": "pending_render",
+      "aspect_ratios": [
+        "9:16"
+      ],
+      "used_in": [
+        "rsa_ai_short"
+      ]
+    },
+    {
+      "id": "lattice",
+      "category": "geometry",
+      "source": "explainer/animation_blocks.py",
+      "implementation": "lattice",
+      "license": "repository original",
+      "quality": "pending_render",
+      "aspect_ratios": [
+        "9:16"
+      ],
+      "used_in": [
+        "rsa_ai_short"
+      ]
+    },
+    {
+      "id": "lock_icon",
+      "category": "geometry",
+      "source": "explainer/animation_blocks.py",
+      "implementation": "lock_icon",
+      "license": "repository original",
+      "quality": "pending_render",
+      "aspect_ratios": [
+        "9:16"
+      ],
+      "used_in": [
+        "rsa_ai_short"
+      ]
+    },
+    {
+      "id": "normal_score_short",
+      "source": "videos/normal_score_short/scenes.py",
+      "use": "internal reference",
+      "quality": "needs component-level visual review"
+    },
+    {
+      "id": "cell_declustering",
+      "source": "videos/cell_declustering/scenes.py",
+      "use": "internal reference",
+      "quality": "needs component-level visual review"
+    },
+    {
+      "id": "ordinary_kriging_v2",
+      "source": "videos/ordinary_kriging_v2/scenes.py",
+      "use": "internal reference",
+      "quality": "needs component-level visual review"
+    },
+    {
+      "id": "fourier_transform_short",
+      "source": "videos/fourier_transform_short/scenes.py",
+      "use": "internal reference",
+      "quality": "needs component-level visual review"
+    },
+    {
+      "id": "neural_network_short",
+      "source": "videos/neural_network_short/scenes.py",
+      "use": "internal reference",
+      "quality": "needs component-level visual review"
+    },
+    {
+      "id": "birthday_paradox_short",
+      "source": "videos/birthday_paradox_short/scenes.py",
+      "use": "internal reference",
+      "quality": "needs component-level visual review"
+    },
+    {
+      "id": "compound_interest_short",
+      "source": "videos/compound_interest_short/scenes.py",
+      "use": "internal reference",
+      "quality": "needs component-level visual review"
+    },
+    {
+      "id": "black_hole_time_short",
+      "source": "videos/black_hole_time_short/scenes.py",
+      "use": "internal reference",
+      "quality": "needs component-level visual review"
+    }
+  ]
+}
