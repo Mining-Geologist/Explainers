@@ -17,7 +17,7 @@ const texts=[
 const Box=({children,style={}}:any)=><div style={{border:'1px solid #24354c',background:'#101b2c',borderRadius:34,padding:28,...style}}>{children}</div>;
 function Plot({m,errors,progress}:{m:number,errors:number,progress:number}){
  const X=(v:number)=>455+175*v,Y=(v:number)=>265-95*v;
- return <svg width="100%" viewBox="0 0 910 520">
+ return <svg width="100%" height="443" viewBox="0 0 910 520">
  {[...Array(9)].map((_,i)=><line key={'v'+i} x1={105+i*87.5} x2={105+i*87.5} y1="34" y2="480" stroke="#22324a"/>)}
  {[...Array(7)].map((_,i)=><line key={'h'+i} x1="75" x2="835" y1={55+i*70} y2={55+i*70} stroke="#22324a"/>)}
  <path d="M75 35V480H835" stroke={muted} strokeWidth="3" fill="none"/>
@@ -27,12 +27,12 @@ function Plot({m,errors,progress}:{m:number,errors:number,progress:number}){
  </svg>
 }
 function Curve({m,reveal,trail,arrow}:{m:number,reveal:number,trail:number,arrow:boolean}){
- const X=(v:number)=>88+(v+0.9)/2.65*730,Y=(v:number)=>350-loss(v)*69;
+ const X=(v:number)=>88+(v+0.9)/2.65*730,Y=(v:number)=>350-loss(v)*50;
  const vals=Array.from({length:121},(_,i)=>-.9+2.65*i/120);
  const d=vals.slice(0,Math.max(2,Math.round(reveal*120)+1)).map((v,i)=>(i?'L':'M')+X(v)+' '+Y(v)).join(' ');
  const dest=m-.16*grad(m);
- return <svg width="100%" viewBox="0 0 910 410"><defs><marker id="tip" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill={gold}/></marker></defs>
- {[0,1,2,3,4].map(i=><line key={i} x1="88" x2="818" y1={350-i*69} y2={350-i*69} stroke="#24354c"/>)}
+ return <svg width="100%" height="374" viewBox="0 0 910 410"><defs><marker id="tip" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill={gold}/></marker></defs>
+ {[0,1,2,3,4].map(i=><line key={i} x1="88" x2="818" y1={350-i*50} y2={350-i*50} stroke="#24354c"/>)}
  <path d="M88 22V350H818" stroke={muted} strokeWidth="2" fill="none"/>
  <path d={d} fill="none" stroke={cyan} strokeWidth="6" strokeLinecap="round"/>
  {steps.slice(0,trail).map((v,i)=><circle key={i} cx={X(v)} cy={Y(v)} r="6" fill={gold} opacity=".45"/>)}
