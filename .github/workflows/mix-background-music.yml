@@ -1,0 +1,101 @@
+name: Mix background music into Short
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful original render run ID
+        required: true
+        default: '47006073749'
+        type: string
+      topic:
+        description: Topic folder
+        required: true
+        default: scheduled_test_short
+        type: string
+      track:
+        description: Background track
+        required: true
+        default: auto
+        type: choice
+        options:
+          - auto
+          - june
+          - no_good_right
+          - sparse_clouds
+          - staycation
+          - feels
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Validate render source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+          TOPIC: ${{ inputs.topic }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]] && [[ "$TOPIC" =~ ^[a-z][a-z0-9_]*_short$ ]] || exit 1
+          gh api "repos/Mining-Geologist/Explainers/actions/runs/$RUN_ID" --jq 'select(.conclusion=="success" and .head_branch=="main") | .id' | grep -x "$RUN_ID"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Retrieve completed render
+        uses: actions/download-artifact@v4
+        with:
+          name: explainer-${{ inputs.topic }}-h-kokoro
+          path: rendered
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          repository: Mining-Geologist/Explainers
+      - name: Retrieve private licensed audio assets
+        uses: actions/checkout@v4
+        with:
+          repository: Mining-Geologist/VisualCuriosity-Assets
+          token: ${{ secrets.MUSIC_ASSETS_TOKEN }}
+          path: private-audio
+          persist-credentials: false
+      - name: Install FFmpeg
+        run: |
+          if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Mix soundtrack
+        env:
+          TOPIC: ${{ inputs.topic }}
+          TRACK: ${{ inputs.track }}
+        run: |
+          python - <<'PY'
+          import os, subprocess, shutil, json
+          from pathlib import Path
+          files=list(Path("rendered").rglob("*.mp4"))
+          assert len(files)==1,"Expected exactly one rendered MP4"
+          video=files[0]
+          out=Path("mixed")/video.name
+          subprocess.run(["python","tools/mix_music.py","--input",str(video),"--output",str(out),
+            "--assets","private-audio","--catalog","references/music_catalog.json",
+            "--topic",os.environ["TOPIC"],"--track",os.environ["TRACK"]],check=True)
+          report=json.loads(out.with_suffix(".music.json").read_text())
+          for name in (video.with_suffix(".srt").name,"thumbnail.jpg","metadata.json"):
+              found=list(Path("rendered").rglob(name))
+              if len(found)==1:shutil.copyfile(found[0],out.parent/name)
+          meta=out.parent/"metadata.json"
+          if meta.exists():
+              data=json.loads(meta.read_text())
+              data["description"]+="\n\n"+report["attribution"]
+              meta.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("## Soundtrack\n\n"+report["attribution"]+"\n\nConfirm Audio Library license and any required exact attribution before publishing.\n")
+          PY
+      - name: Upload mixed video only
+        uses: actions/upload-artifact@v4
+        with:
+          name: music-${{ inputs.topic }}
+          path: mixed/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

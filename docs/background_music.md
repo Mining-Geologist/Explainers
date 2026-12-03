@@ -1,0 +1,7 @@
+# Background music
+
+The five user-supplied YouTube Audio Library tracks are listed in references/music_catalog.json. Raw tracks are deliberately not committed to this public repository. Create the private repository Mining-Geologist/VisualCuriosity-Assets and upload the original five MP3s at its root with the unchanged filenames. Grant a fine-grained PAT access to that private repository only (Contents: read-only), then store it in this repository's Actions secret MUSIC_ASSETS_TOKEN. Never paste the token into chat or Git.
+
+Verify each track's license in YouTube Studio Audio Library; if CC attribution is required, preserve the exact license text before publishing. The files did not contain license tags. The catalog credit is a convenience, not a substitute for required attribution.
+
+Run Mix background music into Short manually. Default is the already completed scheduled pilot; choose another successful main-branch 1080x1920 Kokoro render via run ID and topic. The job checks the source, retrieves private music, checks the original asset SHA-256, normalizes/ducks music, preserves video and subtitles, and uploads only the finished mix plus metadata, not raw MP3s. Auto selection is deterministic per topic, not mood-aware yet. Review volume and license before upload. No YouTube publishing is performed by this test workflow. After validation, insert a separate trusted mix job between render and publisher; keep asset credentials out of generated animation code.

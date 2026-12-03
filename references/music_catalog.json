@@ -1,0 +1,52 @@
+[
+  {
+    "id": "june",
+    "file": "June - Bobby Richards.mp3",
+    "title": "June",
+    "artist": "Bobby Richards",
+    "duration": 129.332245,
+    "sha256": "6826367a398c780f2f86dc6c031b4eebb76bab0d677c642eb21e0b1844f995ba",
+    "license_status": "user_supplied_youtube_audio_library_confirm_required",
+    "attribution": "Music: June — Bobby Richards (YouTube Audio Library)"
+  },
+  {
+    "id": "no_good_right",
+    "file": "No Good Right - Freedom Trail Studio.mp3",
+    "title": "No Good Right",
+    "artist": "Freedom Trail Studio",
+    "duration": 260.101224,
+    "sha256": "8bd8a6c603e941478d6e16de245b0e94e814652e6a50308d4102a44179b542e6",
+    "license_status": "user_supplied_youtube_audio_library_confirm_required",
+    "attribution": "Music: No Good Right — Freedom Trail Studio (YouTube Audio Library)"
+  },
+  {
+    "id": "sparse_clouds",
+    "file": "Sparse Clouds - Quincas Moreira.mp3",
+    "title": "Sparse Clouds",
+    "artist": "Quincas Moreira",
+    "duration": 195.291429,
+    "sha256": "8bf3892d3a5260fc6acea7fbd088cad2d2826890f0fe34fe305bd3d0eaf02540",
+    "license_status": "user_supplied_youtube_audio_library_confirm_required",
+    "attribution": "Music: Sparse Clouds — Quincas Moreira (YouTube Audio Library)"
+  },
+  {
+    "id": "staycation",
+    "file": "Staycation - Corbyn Kites.mp3",
+    "title": "Staycation",
+    "artist": "Corbyn Kites",
+    "duration": 128.182857,
+    "sha256": "79750ff80ee9421f7a4b86dd56ead62ec3a175773b0b6e8a2e7674bf0bcbbcc5",
+    "license_status": "user_supplied_youtube_audio_library_confirm_required",
+    "attribution": "Music: Staycation — Corbyn Kites (YouTube Audio Library)"
+  },
+  {
+    "id": "feels",
+    "file": "Feels - Patrick Patrikios.mp3",
+    "title": "Feels",
+    "artist": "Patrick Patrikios",
+    "duration": 152.450612,
+    "sha256": "7e00ddfbec6ec808bd3308e7ddd3049fd84cf4cd3f2f1a7a90bfcb54e716886a",
+    "license_status": "user_supplied_youtube_audio_library_confirm_required",
+    "attribution": "Music: Feels — Patrick Patrikios (YouTube Audio Library)"
+  }
+]
