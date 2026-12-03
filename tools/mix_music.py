@@ -34,12 +34,12 @@ def main():
     if not math.isfinite(duration) or not 0<duration<=180:
         raise SystemExit("Invalid Short duration")
     fade=min(1.5,duration/3)
-    # Normalize the bed independently, reduce it by another 12 dB, and duck
+    # Normalize the bed independently, reduce it by another 9 dB, and duck
     # against speech. Keep narration at unity; copy video stream unchanged.
     graph=(
       "[0:a]aresample=48000,aformat=channel_layouts=stereo,asplit=2[voice][key];"
       f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=duration={duration},"
-      "asetpts=PTS-STARTPTS,loudnorm=I=-24:TP=-3:LRA=7,aresample=48000,volume=-12dB,"
+      "asetpts=PTS-STARTPTS,loudnorm=I=-24:TP=-3:LRA=7,aresample=48000,volume=-9dB,"
       f"afade=t=in:st=0:d={fade},afade=t=out:st={duration-fade}:d={fade}[bed];"
       "[bed][key]sidechaincompress=threshold=0.025:ratio=5:attack=15:release=300[ducked];"
       "[voice][ducked]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95:level=false[mix]"
