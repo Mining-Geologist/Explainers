@@ -1,0 +1,24 @@
+{
+  "title": "Gradient Boosting Explained Visually: Learning From Mistakes #Shorts",
+  "description": "How does gradient boosting turn weak decision trees into a stronger model? Watch six real regression-stump iterations correct residuals and reduce training error. This beginner-friendly example uses squared loss and a learning rate of 0.5. Lower training error does not guarantee better test performance.\n\nReference: https://scikit-learn.org/stable/modules/ensemble.html#gradient-boosting\n\n#MachineLearning #GradientBoosting #DataScience #Shorts",
+  "tags": [
+    "gradient boosting",
+    "gradient boosted trees",
+    "machine learning explained",
+    "residuals",
+    "decision trees",
+    "XGBoost concepts",
+    "data science",
+    "visual curiosity"
+  ],
+  "thumbnail": {
+    "headline": [
+      "LEARN FROM",
+      "MISTAKES"
+    ],
+    "subtitle": "Gradient boosting explained",
+    "motif": "boosting"
+  },
+  "categoryId": "27",
+  "defaultLanguage": "en"
+}

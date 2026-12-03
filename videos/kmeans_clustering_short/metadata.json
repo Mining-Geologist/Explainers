@@ -1,0 +1,23 @@
+{
+  "title": "K-Means Clustering Explained Visually in 2 Minutes #Shorts",
+  "description": "Watch k-means discover two groups from unlabeled data. Real computed assignments, moving cluster centers and squared-distance objectives illustrate Lloyd's algorithm. K-means is sensitive to initialization, feature scaling and the chosen number of clusters.\n\nReference: https://scikit-learn.org/stable/modules/clustering.html#k-means\n\n#KMeans #MachineLearning #Clustering #Shorts",
+  "tags": [
+    "k means clustering",
+    "unsupervised learning",
+    "machine learning explained",
+    "centroid",
+    "Lloyd algorithm",
+    "data science",
+    "clustering animation"
+  ],
+  "thumbnail": {
+    "headline": [
+      "FIND HIDDEN",
+      "CLUSTERS"
+    ],
+    "subtitle": "K-means, step by step",
+    "motif": "chart"
+  },
+  "categoryId": "27",
+  "defaultLanguage": "en"
+}

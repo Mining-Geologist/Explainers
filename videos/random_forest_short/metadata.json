@@ -1,0 +1,23 @@
+{
+  "title": "Random Forests Explained: Why Many Decision Trees Work Better #Shorts",
+  "description": "Visualize how random forests use bootstrap samples, random feature selection and ensemble predictions. Three real fitted decision stumps classify a synthetic point; their votes illustrate why randomization and averaging can help. Real forests can use deeper trees and probability averaging.\n\nReference: https://scikit-learn.org/stable/modules/ensemble.html#forests-of-randomized-trees\n\n#RandomForest #MachineLearning #DataScience #Shorts",
+  "tags": [
+    "random forest explained",
+    "decision tree",
+    "machine learning",
+    "bootstrap sampling",
+    "ensemble learning",
+    "classification",
+    "random forest vs boosting"
+  ],
+  "thumbnail": {
+    "headline": [
+      "WHY A",
+      "FOREST?"
+    ],
+    "subtitle": "Many trees, one prediction",
+    "motif": "forest"
+  },
+  "categoryId": "27",
+  "defaultLanguage": "en"
+}
