@@ -29,6 +29,13 @@ jobs:
           run-id: 47006073749
           github-token: ${{ github.token }}
           repository: Mining-Geologist/Explainers
+      - name: Install media validation tools
+        run: |
+          if ! command -v ffprobe >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffprobe -version | head -n 1
       - name: Validate media
         run: |
           python - <<'PY'
