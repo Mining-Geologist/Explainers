@@ -95,11 +95,11 @@ jobs:
           from pathlib import Path
           video,=Path("rendered").rglob("*.mp4")
           out=Path("mixed")/video.name
-          # Use the single corroborated no-attribution-required Audio Library track
-          # until the other four have their exact license verified in Studio.
+          # Select from all five owner-supplied YouTube Audio Library tracks.
+          # Stable topic-based selection makes retries reproducible.
           subprocess.run(["python","tools/mix_music.py","--input",str(video),"--output",str(out),
             "--assets","private-audio","--catalog","references/music_catalog.json",
-            "--topic",os.environ["TOPIC"],"--track","sparse_clouds"],check=True)
+            "--topic",os.environ["TOPIC"],"--track","auto"],check=True)
           for name in (video.with_suffix(".srt").name,"thumbnail.jpg","metadata.json"):
               found,=Path("rendered").rglob(name)
               shutil.copyfile(found,out.parent/name)
@@ -264,7 +264,7 @@ jobs:
           try:
               video_id = main()
           except RefreshError:
-              raise SystemExit("Google authorization refresh failed. Check expiry and OAuth Test mode.") from None
+              raise SystemExit("Google authorization refresh failed. Check the current OAuth grant and stored token.") from None
           except HttpError as e:
               try:
                   import re
