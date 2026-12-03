@@ -1,0 +1,48 @@
+{
+  "fps": 30,
+  "durationInFrames": 1140,
+  "beats": [
+    {
+      "text": "This line is supposed to predict these dots, but look how badly it fits. How can a machine improve it?",
+      "startFrame": 0,
+      "speechStartFrame": 3,
+      "speechEndFrame": 185,
+      "endFrame": 190
+    },
+    {
+      "text": "First, measure each prediction error. Square the errors so they cannot cancel each other out.",
+      "startFrame": 190,
+      "speechStartFrame": 193,
+      "speechEndFrame": 375,
+      "endFrame": 380
+    },
+    {
+      "text": "Now average those squared errors. Try different slopes, and the loss traces out a valley.",
+      "startFrame": 380,
+      "speechStartFrame": 383,
+      "speechEndFrame": 565,
+      "endFrame": 570
+    },
+    {
+      "text": "To find the bottom, look at the gradient. It points uphill, so take a small step in the opposite direction.",
+      "startFrame": 570,
+      "speechStartFrame": 573,
+      "speechEndFrame": 755,
+      "endFrame": 760
+    },
+    {
+      "text": "Repeat that same update. Watch the line move toward the data as the loss falls with every step.",
+      "startFrame": 760,
+      "speechStartFrame": 763,
+      "speechEndFrame": 945,
+      "endFrame": 950
+    },
+    {
+      "text": "And there it is. Gradient descent turns a bad guess into a better model, one small step at a time.",
+      "startFrame": 950,
+      "speechStartFrame": 953,
+      "speechEndFrame": 1135,
+      "endFrame": 1140
+    }
+  ]
+}

@@ -30,21 +30,34 @@ jobs:
           ffmpeg -version | head -n 1
           ffprobe -version | head -n 1
       - run: npm install --no-audit --no-fund
-      - name: Render Remotion animation
-        run: npx remotion render src.tsx GradientDescent output.mp4 --concurrency=2 --codec=h264
-      - name: Preserve silent render for debugging
-        uses: actions/upload-artifact@v4
-        with:
-          name: remotion-visual-preview
-          path: experiments/remotion-gradient/output.mp4
-          if-no-files-found: error
-      - run: |
+      - name: Generate continuous narration and exact beat timings
+        run: |
           python -m pip install kokoro-onnx soundfile numpy
           curl -fL --retry 3 -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
           curl -fL --retry 3 -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
           python voice.py
-          ffmpeg -hide_banner -loglevel error -y -i output.mp4 -i voice.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -t 48 -movflags +faststart gradient-descent-remotion.mp4
+      - name: Render Remotion animation using speech timing
+        run: npx remotion render src.tsx GradientDescent output.mp4 --concurrency=2 --codec=h264
+      - name: Preserve silent render and timing data
+        uses: actions/upload-artifact@v4
+        with:
+          name: remotion-visual-preview
+          path: |
+            experiments/remotion-gradient/output.mp4
+            experiments/remotion-gradient/timing.json
+          if-no-files-found: error
+      - name: Mux and check narration continuity
+        run: |
+          ffmpeg -hide_banner -loglevel error -y -i output.mp4 -i voice.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -movflags +faststart gradient-descent-remotion.mp4
           ffprobe -v error -show_streams gradient-descent-remotion.mp4
+          ffmpeg -hide_banner -i gradient-descent-remotion.mp4 -af silencedetect=n=-38dB:d=0.8 -f null - 2> silence.log
+          cat silence.log
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          durations = [float(v) for v in re.findall(r'silence_duration: ([0-9.]+)',Path('silence.log').read_text())]
+          assert not any(v > 1.0 for v in durations), f"Unexpected long narration silence: {durations}"
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: gradient-descent-remotion-pilot
@@ -127,7 +140,7 @@ jobs:
               if channel["id"] != expected or channel["snippet"].get("customUrl","").lower().lstrip("@") != "thevisualcuriosity":
                   raise SystemExit("Wrong channel; refusing upload.")
               print("Verified destination: Visual Curiosity")
-              marker = "Visual Curiosity production ID: remotion-gradient-pilot-20261203"
+              marker = "Visual Curiosity production ID: remotion-gradient-continuous-v2-20261203"
               playlist = channel["contentDetails"]["relatedPlaylists"]["uploads"]
               page = None
               while True:
@@ -146,7 +159,7 @@ jobs:
               video = next(Path("rendered").rglob("*.mp4"))
               body = {
                   "snippet": {
-                      "title": "Gradient Descent Explained Visually | Remotion Pilot #Shorts",
+                      "title": "Gradient Descent Explained Visually | Continuous Remotion V2 #Shorts",
                       "description": "An original animated explanation of gradient descent using linear regression and mean squared error. Remotion private comparison pilot.\n\nOriginal educational animation with AI-assisted narration.\n\n"+marker,
                       "categoryId": "27",
                       "defaultLanguage": "en",
