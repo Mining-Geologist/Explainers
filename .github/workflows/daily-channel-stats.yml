@@ -1,0 +1,91 @@
+name: Visual Curiosity daily public statistics
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * *'
+  push:
+    branches: [main]
+    paths: ['automation/stats_request.json']
+permissions:
+  contents: read
+concurrency:
+  group: visual-curiosity-stats
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'google-api-python-client==2.202.0' 'google-auth==2.63.2'
+      - name: Capture public channel and video counters
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          python - <<'PY'
+          import os,json,datetime
+          from pathlib import Path
+          from google.oauth2.credentials import Credentials
+          from google.auth.transport.requests import Request
+          from google.auth.exceptions import RefreshError
+          from googleapiclient.discovery import build
+          from googleapiclient.errors import HttpError
+          def number(d,k):
+              return int(d[k]) if k in d else None
+          def main():
+              data=json.loads(os.environ.pop("YOUTUBE_TOKEN_JSON"))
+              data["token_uri"]="https://oauth2.googleapis.com/token"
+              creds=Credentials.from_authorized_user_info(data)
+              creds.refresh(Request())
+              yt=build("youtube","v3",credentials=creds,cache_discovery=False)
+              channels=yt.channels().list(part="snippet,statistics,contentDetails",mine=True).execute().get("items",[])
+              if len(channels)!=1 or channels[0]["id"]!=data.get("channel_id") or channels[0]["snippet"].get("customUrl","").lower().lstrip("@")!="thevisualcuriosity":
+                  raise SystemExit("Channel identity mismatch.")
+              c=channels[0]
+              # Do not disclose private or unlisted uploads, credentials, or private analytics.
+              # Channel statistics are restricted to counters normally visible publicly.
+              s=c["statistics"]
+              rows=[]
+              playlist=c["contentDetails"]["relatedPlaylists"]["uploads"]
+              page=None
+              while True:
+                  args={"part":"contentDetails","playlistId":playlist,"maxResults":50}
+                  if page:args["pageToken"]=page
+                  response=yt.playlistItems().list(**args).execute()
+                  ids=[x["contentDetails"]["videoId"] for x in response.get("items",[])]
+                  if ids:
+                      for v in yt.videos().list(part="snippet,statistics,status,contentDetails",id=",".join(ids)).execute().get("items",[]):
+                          if v["status"]["privacyStatus"]!="public":continue
+                          if v["snippet"]["channelId"]!=c["id"]:continue
+                          stats=v["statistics"]
+                          rows.append({"id":v["id"],"title":v["snippet"]["title"],"published":v["snippet"]["publishedAt"],"duration":v["contentDetails"]["duration"],"views":number(stats,"viewCount"),"likes":number(stats,"likeCount"),"comments":number(stats,"commentCount")})
+                  page=response.get("nextPageToken")
+                  if not page:break
+              rows.sort(key=lambda x:(-(x["views"] or 0),x["id"]))
+              now=datetime.datetime.now(datetime.timezone.utc).isoformat()
+              report={"captured_utc":now,"channel":"@TheVisualCuriosity","channel_views":number(s,"viewCount"),"subscribers":None if s.get("hiddenSubscriberCount") else number(s,"subscriberCount"),"public_videos":rows}
+              Path("snapshot").mkdir()
+              Path("snapshot/stats.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
+              def fmt(n):return str(n) if n is not None else "Unavailable"
+              def cell(t):return t.replace("|","\\|").replace("\r"," ").replace("\n"," ").replace("<","&lt;").replace(">","&gt;")
+              lines=["# Visual Curiosity public statistics","",f"UTC snapshot: {now}","",f"- Channel views: {fmt(report['channel_views'])}",f"- Subscribers (API rounded): {fmt(report['subscribers'])}",f"- Public videos listed: {len(rows)}","","| Video | Views | Likes | Comments |","|---|---:|---:|---:|"]
+              for row in rows[:50]:
+                  lines.append(f"| [{cell(row['title'])}](https://youtu.be/{row['id']}) | {fmt(row['views'])} | {fmt(row['likes'])} | {fmt(row['comments'])} |")
+              lines+=["","Public counters can lag or be revised. Shorts views do not measure retention. Full public-video snapshot is in the artifact."]
+              summary="\n".join(lines)+"\n"
+              Path("snapshot/report.md").write_text(summary)
+              print(summary)
+              with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:f.write(summary)
+          try:main()
+          except RefreshError:raise SystemExit("OAuth refresh failed.") from None
+          except HttpError as e:raise SystemExit("YouTube API HTTP "+str(e.resp.status)) from None
+          except (KeyError,ValueError,TypeError):raise SystemExit("Invalid authorization or API response.") from None
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-channel-stats-${{ github.run_id }}
+          path: snapshot/
+          retention-days: 30
+          if-no-files-found: error
