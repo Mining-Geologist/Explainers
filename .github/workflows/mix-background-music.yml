@@ -1,5 +1,8 @@
 name: Mix background music into Short
 on:
+  push:
+    branches: [main]
+    paths: ['automation/music_test_request.json']
   workflow_dispatch:
     inputs:
       run_id:
@@ -35,8 +38,8 @@ jobs:
       - name: Validate render source
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.run_id }}
-          TOPIC: ${{ inputs.topic }}
+          RUN_ID: ${{ inputs.run_id || '47006073749' }}
+          TOPIC: ${{ inputs.topic || 'scheduled_test_short' }}
         run: |
           [[ "$RUN_ID" =~ ^[0-9]+$ ]] && [[ "$TOPIC" =~ ^[a-z][a-z0-9_]*_short$ ]] || exit 1
           gh api "repos/Mining-Geologist/Explainers/actions/runs/$RUN_ID" --jq 'select(.conclusion=="success" and .head_branch=="main") | .id' | grep -x "$RUN_ID"
@@ -46,9 +49,9 @@ jobs:
       - name: Retrieve completed render
         uses: actions/download-artifact@v4
         with:
-          name: explainer-${{ inputs.topic }}-h-kokoro
+          name: explainer-${{ inputs.topic || 'scheduled_test_short' }}-h-kokoro
           path: rendered
-          run-id: ${{ inputs.run_id }}
+          run-id: ${{ inputs.run_id || '47006073749' }}
           github-token: ${{ github.token }}
           repository: Mining-Geologist/Explainers
       - name: Retrieve private licensed audio assets
@@ -66,8 +69,8 @@ jobs:
           fi
       - name: Mix soundtrack
         env:
-          TOPIC: ${{ inputs.topic }}
-          TRACK: ${{ inputs.track }}
+          TOPIC: ${{ inputs.topic || 'scheduled_test_short' }}
+          TRACK: ${{ inputs.track || 'sparse_clouds' }}
         run: |
           python - <<'PY'
           import os, subprocess, shutil, json
@@ -94,7 +97,7 @@ jobs:
       - name: Upload mixed video only
         uses: actions/upload-artifact@v4
         with:
-          name: music-${{ inputs.topic }}
+          name: music-${{ inputs.topic || 'scheduled_test_short' }}
           path: mixed/
           if-no-files-found: error
           retention-days: 7
