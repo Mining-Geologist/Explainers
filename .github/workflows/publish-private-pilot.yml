@@ -1,0 +1,135 @@
+name: Publish private YouTube pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['automation/publish_private_pilot.json']
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: youtube-private-pilot-47006073749
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      # Never check out or execute generated animation code here.
+      - name: Verify completed render
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/Mining-Geologist/Explainers/actions/runs/47006073749 --jq 'select(.conclusion == "success" and .head_sha == "d57dd6aa345be8a7af906c9996de761ccaa59118" and .head_branch == "main") | .id' | grep -x 47006073749
+      - name: Retrieve pilot artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: explainer-scheduled_test_short-h-kokoro
+          path: rendered
+          run-id: 47006073749
+          github-token: ${{ github.token }}
+          repository: Mining-Geologist/Explainers
+      - name: Validate media
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          files = list(Path("rendered").rglob("*.mp4"))
+          assert len(files) == 1, "Expected one MP4"
+          video = files[0]
+          info = json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(video)]))
+          v = next(s for s in info["streams"] if s["codec_type"]=="video")
+          assert (v["width"],v["height"]) == (1080,1920), "Expected native portrait"
+          assert 0 < float(info["format"]["duration"]) <= 180, "Invalid Short duration"
+          assert any(s["codec_type"]=="audio" for s in info["streams"]), "Missing narration"
+          assert video.with_suffix(".srt").is_file(), "Missing SRT"
+          print("Validated portrait video; seconds:", info["format"]["duration"])
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install publisher dependencies
+        run: python -m pip install 'google-api-python-client==2.202.0' 'google-auth==2.63.2'
+      - name: Upload one private video
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from google.oauth2.credentials import Credentials
+          from google.auth.transport.requests import Request
+          from googleapiclient.discovery import build
+          from googleapiclient.http import MediaFileUpload
+          from googleapiclient.errors import HttpError
+          from google.auth.exceptions import RefreshError
+
+          def main():
+              raw = os.environ.pop("YOUTUBE_TOKEN_JSON", "")
+              if not raw:
+                  raise SystemExit("Missing YOUTUBE_TOKEN_JSON secret.")
+              try:
+                  data = json.loads(raw)
+                  expected = data["channel_id"]
+                  data["token_uri"] = "https://oauth2.googleapis.com/token"
+                  creds = Credentials.from_authorized_user_info(data)
+              except (ValueError, KeyError, TypeError):
+                  raise SystemExit("Invalid token JSON or missing channel_id.") from None
+              if not creds.refresh_token:
+                  raise SystemExit("No refresh token.")
+              creds.refresh(Request())
+              yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+              channels = yt.channels().list(part="snippet,contentDetails",mine=True).execute().get("items",[])
+              if len(channels) != 1:
+                  raise SystemExit("Cannot identify exactly one authorized channel.")
+              channel = channels[0]
+              if channel["id"] != expected or channel["snippet"].get("customUrl","").lower().lstrip("@") != "thevisualcuriosity":
+                  raise SystemExit("Wrong channel; refusing upload.")
+              print("Verified destination: Visual Curiosity")
+              marker = "Visual Curiosity production ID: hadwiger-pilot-47006073749"
+              playlist = channel["contentDetails"]["relatedPlaylists"]["uploads"]
+              page = None
+              while True:
+                  args = dict(part="contentDetails",playlistId=playlist,maxResults=50)
+                  if page: args["pageToken"] = page
+                  result = yt.playlistItems().list(**args).execute()
+                  ids = [x["contentDetails"]["videoId"] for x in result.get("items",[])]
+                  if ids:
+                      videos = yt.videos().list(part="snippet,status",id=",".join(ids)).execute().get("items",[])
+                      for existing in videos:
+                          if marker in existing["snippet"].get("description",""):
+                              print("Pilot already uploaded; refusing duplicate.")
+                              return existing["id"]
+                  page = result.get("nextPageToken")
+                  if not page: break
+              video = next(Path("rendered").rglob("*.mp4"))
+              body = {
+                  "snippet": {
+                      "title": "Can Eight Smaller Shapes Cover Any Solid? #Shorts",
+                      "description": "Explore the geometric idea behind Hadwiger's covering conjecture through animated examples. The square and cube demonstrations illustrate the problem; they are not a general proof. Based on the reported 2026 three-dimensional result.\n\nResearch: https://arxiv.org/abs/2611.32334\n\nOriginal educational animation with AI-assisted narration.\n\n"+marker,
+                      "categoryId": "27",
+                      "defaultLanguage": "en",
+                      "tags": ["mathematics","geometry","science","Hadwiger conjecture","educational animation"]
+                  },
+                  "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}
+              }
+              req = yt.videos().insert(part="snippet,status",body=body,
+                  media_body=MediaFileUpload(str(video),mimetype="video/mp4",chunksize=4*1024*1024,resumable=True))
+              response = None
+              while response is None:
+                  progress, response = req.next_chunk(num_retries=3)
+                  if progress: print("Upload progress:", round(progress.progress()*100), "%")
+              if response["status"]["privacyStatus"] != "private":
+                  raise SystemExit("Unexpected privacy status; inspect YouTube Studio.")
+              return response["id"]
+
+          try:
+              video_id = main()
+          except RefreshError:
+              raise SystemExit("Google authorization refresh failed. Check expiry and OAuth Test mode.") from None
+          except HttpError as e:
+              raise SystemExit("YouTube API request failed with HTTP "+str(e.resp.status)+". Review authorization/quota in Google Cloud.") from None
+          print("Private pilot video:", "https://youtu.be/"+video_id)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("## Private upload pilot\n\nVideo: https://youtu.be/"+video_id+"\n\nReview processing and visibility in YouTube Studio. Captions remain in the original render artifact.\n")
+          PY
