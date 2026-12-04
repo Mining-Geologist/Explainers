@@ -1,0 +1,160 @@
+{
+  "title": "K-Nearest Neighbors (KNN) Explained Visually | Machine Learning #Shorts",
+  "description": "Learn KNN classification with a numerical two-feature example, majority voting, choosing K and feature scaling. Reference: https://scikit-learn.org/stable/modules/neighbors.html\n#KNN #MachineLearning #DataScience #AI #Shorts",
+  "tags": [
+    "KNN",
+    "k nearest neighbors",
+    "machine learning",
+    "classification",
+    "data science",
+    "KNN explained",
+    "feature scaling"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "thumbnail": {
+    "headline": [
+      "K NEAREST",
+      "NEIGHBORS"
+    ],
+    "subtitle": "Let the neighbors vote",
+    "motif": "geometry",
+    "artwork": [
+      {
+        "type": "dot",
+        "color": "white",
+        "at": [
+          0.5,
+          0.5
+        ],
+        "radius": 0.035
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.59,
+            0.5
+          ]
+        ],
+        "width": 3
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.59,
+          0.5
+        ],
+        "radius": 0.027
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.32
+          ]
+        ],
+        "width": 3
+      },
+      {
+        "type": "box",
+        "color": "gold",
+        "from": [
+          0.473,
+          0.293
+        ],
+        "to": [
+          0.527,
+          0.34700000000000003
+        ]
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.77
+          ]
+        ],
+        "width": 3
+      },
+      {
+        "type": "box",
+        "color": "gold",
+        "from": [
+          0.473,
+          0.743
+        ],
+        "to": [
+          0.527,
+          0.797
+        ]
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.14,
+            0.5
+          ]
+        ],
+        "width": 3
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.14,
+          0.5
+        ],
+        "radius": 0.027
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.77,
+            0.14
+          ]
+        ],
+        "width": 3
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.77,
+          0.14
+        ],
+        "radius": 0.027
+      }
+    ]
+  }
+}
