@@ -1,0 +1,148 @@
+{
+  "title": "Monty Hall Problem: Why Switching Doors Doubles Your Odds #Shorts",
+  "description": "Three doors, one car, two goats. Would you stay or switch? An animated explanation of the Monty Hall problem, assuming a knowledgeable host always reveals a goat and offers a switch. Includes the 100-door thought experiment.\nSource: https://www.stat.yale.edu/~yw562/teaching/241/lec06.pdf\n#MontyHall #Probability #MathPuzzle #Shorts",
+  "tags": [
+    "Monty Hall problem",
+    "Monty Hall paradox",
+    "probability",
+    "math puzzle",
+    "conditional probability",
+    "three doors",
+    "visual curiosity"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "thumbnail": {
+    "headline": [
+      "STAY OR",
+      "SWITCH?"
+    ],
+    "subtitle": "The Monty Hall puzzle",
+    "motif": "puzzle",
+    "artwork": [
+      {
+        "type": "box",
+        "color": "gold",
+        "from": [
+          0.08,
+          0.16
+        ],
+        "to": [
+          0.33,
+          0.78
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.38,
+          0.16
+        ],
+        "to": [
+          0.63,
+          0.78
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.68,
+          0.16
+        ],
+        "to": [
+          0.93,
+          0.78
+        ]
+      },
+      {
+        "type": "text",
+        "color": "gold",
+        "at": [
+          0.205,
+          0.43
+        ],
+        "text": "1",
+        "size": 62
+      },
+      {
+        "type": "text",
+        "color": "white",
+        "at": [
+          0.505,
+          0.43
+        ],
+        "text": "2",
+        "size": 62
+      },
+      {
+        "type": "text",
+        "color": "muted",
+        "at": [
+          0.805,
+          0.43
+        ],
+        "text": "3",
+        "size": 62
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.7,
+            0.2
+          ],
+          [
+            0.91,
+            0.74
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.91,
+            0.2
+          ],
+          [
+            0.7,
+            0.74
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.2,
+            0.86
+          ],
+          [
+            0.5,
+            0.86
+          ],
+          [
+            0.46,
+            0.82
+          ],
+          [
+            0.5,
+            0.86
+          ],
+          [
+            0.46,
+            0.9
+          ]
+        ],
+        "width": 7
+      }
+    ]
+  }
+}
