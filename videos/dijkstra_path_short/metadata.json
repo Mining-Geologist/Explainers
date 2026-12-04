@@ -1,0 +1,259 @@
+{
+  "title": "Dijkstra's Algorithm Explained Visually | Shortest Path #Shorts",
+  "description": "Watch Dijkstra's algorithm discover the shortest path on an original weighted graph. Animated distance estimates, relaxation, settled nodes and predecessor reconstruction. The algorithm assumes nonnegative edge weights. Example computed in code: shortest cost 9.\n\n#Dijkstra #Algorithms #ComputerScience #Shorts",
+  "tags": [
+    "Dijkstra algorithm",
+    "shortest path",
+    "graph algorithms",
+    "computer science",
+    "data structures",
+    "algorithm visualization",
+    "Manim"
+  ],
+  "thumbnail": {
+    "headline": [
+      "DIJKSTRA'S",
+      "ALGORITHM"
+    ],
+    "subtitle": "Find the shortest path",
+    "motif": "network",
+    "artwork": [
+      {
+        "type": "line",
+        "points": [
+          [
+            0.48,
+            0.06
+          ],
+          [
+            0.15,
+            0.33
+          ]
+        ],
+        "color": "muted",
+        "width": 6
+      },
+      {
+        "type": "line",
+        "points": [
+          [
+            0.48,
+            0.06
+          ],
+          [
+            0.81,
+            0.33
+          ]
+        ],
+        "color": "gold",
+        "width": 13
+      },
+      {
+        "type": "line",
+        "points": [
+          [
+            0.15,
+            0.33
+          ],
+          [
+            0.81,
+            0.33
+          ]
+        ],
+        "color": "gold",
+        "width": 13
+      },
+      {
+        "type": "line",
+        "points": [
+          [
+            0.15,
+            0.33
+          ],
+          [
+            0.15,
+            0.66
+          ]
+        ],
+        "color": "gold",
+        "width": 13
+      },
+      {
+        "type": "line",
+        "points": [
+          [
+            0.81,
+            0.33
+          ],
+          [
+            0.81,
+            0.66
+          ]
+        ],
+        "color": "muted",
+        "width": 6
+      },
+      {
+        "type": "line",
+        "points": [
+          [
+            0.15,
+            0.66
+          ],
+          [
+            0.81,
+            0.66
+          ]
+        ],
+        "color": "gold",
+        "width": 13
+      },
+      {
+        "type": "line",
+        "points": [
+          [
+            0.15,
+            0.66
+          ],
+          [
+            0.48,
+            0.94
+          ]
+        ],
+        "color": "muted",
+        "width": 6
+      },
+      {
+        "type": "line",
+        "points": [
+          [
+            0.81,
+            0.66
+          ],
+          [
+            0.48,
+            0.94
+          ]
+        ],
+        "color": "gold",
+        "width": 13
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.48,
+          0.06
+        ],
+        "color": "gold",
+        "radius": 37
+      },
+      {
+        "type": "text",
+        "at": [
+          0.48,
+          0.06
+        ],
+        "text": "S",
+        "color": "white",
+        "size": 35
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.15,
+          0.33
+        ],
+        "color": "blue",
+        "radius": 37
+      },
+      {
+        "type": "text",
+        "at": [
+          0.15,
+          0.33
+        ],
+        "text": "A",
+        "color": "white",
+        "size": 35
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.81,
+          0.33
+        ],
+        "color": "blue",
+        "radius": 37
+      },
+      {
+        "type": "text",
+        "at": [
+          0.81,
+          0.33
+        ],
+        "text": "B",
+        "color": "white",
+        "size": 35
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.15,
+          0.66
+        ],
+        "color": "blue",
+        "radius": 37
+      },
+      {
+        "type": "text",
+        "at": [
+          0.15,
+          0.66
+        ],
+        "text": "C",
+        "color": "white",
+        "size": 35
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.81,
+          0.66
+        ],
+        "color": "blue",
+        "radius": 37
+      },
+      {
+        "type": "text",
+        "at": [
+          0.81,
+          0.66
+        ],
+        "text": "D",
+        "color": "white",
+        "size": 35
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.48,
+          0.94
+        ],
+        "color": "gold",
+        "radius": 37
+      },
+      {
+        "type": "text",
+        "at": [
+          0.48,
+          0.94
+        ],
+        "text": "T",
+        "color": "white",
+        "size": 35
+      }
+    ]
+  },
+  "categoryId": "27",
+  "defaultLanguage": "en"
+}
