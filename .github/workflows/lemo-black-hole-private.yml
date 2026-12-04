@@ -1,0 +1,202 @@
+name: Lemo-Opuscar black hole private pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lemo-black-hole-private.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: experiments/lemo-black-hole
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned upstream Lemo-Opuscar renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+          git init "$RUNNER_TEMP/lemo"
+          git -C "$RUNNER_TEMP/lemo" remote add origin https://github.com/lemomo-ai/lemo-opuscar.git
+          git -C "$RUNNER_TEMP/lemo" sparse-checkout init --cone
+          git -C "$RUNNER_TEMP/lemo" sparse-checkout set core styles/flat-space-explainer LICENSES
+          git -C "$RUNNER_TEMP/lemo" fetch --depth=1 origin 439b98af08b04400f8fd8a8dd19cd773c0c96532
+          git -C "$RUNNER_TEMP/lemo" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/lemo" rev-parse HEAD)" = 439b98af08b04400f8fd8a8dd19cd773c0c96532
+          cp "$RUNNER_TEMP/lemo/styles/flat-space-explainer/demo/flat.js" flat.js
+          sed -i 's/const W = 1920, H = 1080;/const W = 1080, H = 1920;/' flat.js
+          cp "$RUNNER_TEMP/lemo/LICENSES/MIT.txt" LEMO-MIT.txt
+          cd "$RUNNER_TEMP/lemo"
+          npm install --no-audit --no-fund
+          node node_modules/playwright-core/cli.js install --with-deps chromium-headless-shell
+      - name: Generate speech-driven narration and original music
+        run: |
+          python -m pip install kokoro-onnx soundfile numpy
+          curl -fL --retry 3 -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          curl -fL --retry 3 -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          python voice.py
+      - name: Render with the Lemo-Opuscar SVG frame pipeline
+        run: |
+          node --check film.js
+          node "$RUNNER_TEMP/lemo/core/render/video.mjs" "$PWD" --size 1080x1920 --fps 24 --workers 2 --out "$PWD/visual.mp4"
+      - name: Mix, validate and create portrait thumbnail
+        run: |
+          ffmpeg -hide_banner -loglevel error -y -i visual.mp4 -i voice.wav -i music.wav -filter_complex '[1:a]volume=1.0[v];[2:a]volume=0.8[m];[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]' -map 0:v -map '[a]' -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest black-hole.mp4
+          ffmpeg -v error -y -ss 1.4 -i black-hole.mp4 -frames:v 1 -q:v 3 thumbnail.jpg
+          ffmpeg -hide_banner -i voice.wav -af silencedetect=n=-38dB:d=0.8 -f null - 2>silence.log
+          python - <<'PY'
+          import re, json, subprocess
+          from pathlib import Path
+          data=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json','black-hole.mp4']))
+          v=next(s for s in data['streams'] if s['codec_type']=='video')
+          assert (v['width'],v['height'])==(1080,1920)
+          assert 20 < float(data['format']['duration']) <= 90
+          assert any(s['codec_type']=='audio' for s in data['streams'])
+          gaps=[float(x) for x in re.findall(r'silence_duration: ([0-9.]+)',Path('silence.log').read_text())]
+          assert not any(x>1.1 for x in gaps),gaps
+          print('Validated portrait media, duration and speech gaps:',data['format']['duration'],gaps)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lemo-black-hole-pilot
+          path: |
+            experiments/lemo-black-hole/black-hole.mp4
+            experiments/lemo-black-hole/thumbnail.jpg
+            experiments/lemo-black-hole/timing.json
+            experiments/lemo-black-hole/LEMO-MIT.txt
+          if-no-files-found: error
+
+  publish:
+    needs: render
+    concurrency:
+      group: lemo-black-hole-private-upload
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Retrieve pilot artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: lemo-black-hole-pilot
+          path: rendered
+      - name: Install media validation tools
+        run: |
+          if ! command -v ffprobe >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffprobe -version | head -n 1
+      - name: Validate media
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          files = list(Path("rendered").rglob("*.mp4"))
+          assert len(files) == 1, "Expected one MP4"
+          video = files[0]
+          info = json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(video)]))
+          v = next(s for s in info["streams"] if s["codec_type"]=="video")
+          assert (v["width"],v["height"]) == (1080,1920), "Expected native portrait"
+          assert 0 < float(info["format"]["duration"]) <= 180, "Invalid Short duration"
+          assert any(s["codec_type"]=="audio" for s in info["streams"]), "Missing narration"
+          print("Validated portrait video; seconds:", info["format"]["duration"])
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install publisher dependencies
+        run: python -m pip install 'google-api-python-client==2.202.0' 'google-auth==2.63.2'
+      - name: Upload one private video
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from google.oauth2.credentials import Credentials
+          from google.auth.transport.requests import Request
+          from googleapiclient.discovery import build
+          from googleapiclient.http import MediaFileUpload
+          from googleapiclient.errors import HttpError
+          from google.auth.exceptions import RefreshError
+
+          def main():
+              raw = os.environ.pop("YOUTUBE_TOKEN_JSON", "")
+              if not raw:
+                  raise SystemExit("Missing YOUTUBE_TOKEN_JSON secret.")
+              try:
+                  data = json.loads(raw)
+                  expected = data["channel_id"]
+                  data["token_uri"] = "https://oauth2.googleapis.com/token"
+                  creds = Credentials.from_authorized_user_info(data)
+              except (ValueError, KeyError, TypeError):
+                  raise SystemExit("Invalid token JSON or missing channel_id.") from None
+              if not creds.refresh_token:
+                  raise SystemExit("No refresh token.")
+              creds.refresh(Request())
+              yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+              channels = yt.channels().list(part="snippet,contentDetails",mine=True).execute().get("items",[])
+              if len(channels) != 1:
+                  raise SystemExit("Cannot identify exactly one authorized channel.")
+              channel = channels[0]
+              if channel["id"] != expected or channel["snippet"].get("customUrl","").lower().lstrip("@") != "thevisualcuriosity":
+                  raise SystemExit("Wrong channel; refusing upload.")
+              print("Verified destination: Visual Curiosity")
+              marker = "Visual Curiosity production ID: lemo-black-hole-private-v1-20261203"
+              playlist = channel["contentDetails"]["relatedPlaylists"]["uploads"]
+              page = None
+              while True:
+                  args = dict(part="contentDetails",playlistId=playlist,maxResults=50)
+                  if page: args["pageToken"] = page
+                  result = yt.playlistItems().list(**args).execute()
+                  ids = [x["contentDetails"]["videoId"] for x in result.get("items",[])]
+                  if ids:
+                      videos = yt.videos().list(part="snippet,status",id=",".join(ids)).execute().get("items",[])
+                      for existing in videos:
+                          if marker in existing["snippet"].get("description",""):
+                              print("Pilot already uploaded; refusing duplicate.")
+                              return existing["id"]
+                  page = result.get("nextPageToken")
+                  if not page: break
+              video = next(Path("rendered").rglob("*.mp4"))
+              body = {
+                  "snippet": {
+                      "title": "Why Time Slows Down Near a Black Hole #Shorts",
+                      "description": "An original SVG explainer of gravitational time dilation for a non-spinning black hole. Clock rates refer to static observers outside the horizon, compared with a distant clock. Schematic illustration. Lemo-Opuscar rendering tools: https://github.com/lemomo-ai/lemo-opuscar\n\nOriginal educational animation with AI-assisted narration.\n\n"+marker,
+                      "categoryId": "27",
+                      "defaultLanguage": "en",
+                      "tags": ["black hole","time dilation","general relativity","Einstein","space","science"]
+                  },
+                  "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}
+              }
+              req = yt.videos().insert(part="snippet,status",body=body,
+                  media_body=MediaFileUpload(str(video),mimetype="video/mp4",chunksize=4*1024*1024,resumable=True))
+              response = None
+              while response is None:
+                  progress, response = req.next_chunk(num_retries=3)
+                  if progress: print("Upload progress:", round(progress.progress()*100), "%")
+              if response["status"]["privacyStatus"] != "private":
+                  raise SystemExit("Unexpected privacy status; inspect YouTube Studio.")
+              return response["id"]
+
+          try:
+              video_id = main()
+          except RefreshError:
+              raise SystemExit("Google authorization refresh failed. Check expiry and OAuth Test mode.") from None
+          except HttpError as e:
+              raise SystemExit("YouTube API request failed with HTTP "+str(e.resp.status)+". Review authorization/quota in Google Cloud.") from None
+          print("Private pilot video:", "https://youtu.be/"+video_id)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("## Private upload pilot\n\nVideo: https://youtu.be/"+video_id+"\n\nReview processing and visibility in YouTube Studio.\n")
+          PY

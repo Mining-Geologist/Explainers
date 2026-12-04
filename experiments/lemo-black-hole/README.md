@@ -1,0 +1,3 @@
+# Private black-hole pilot
+
+Original SVG illustration and narration, native 1080x1920. Uses Lemo-Opuscar (LemoLab) core renderer and MIT-licensed flat drawing helpers from pinned commit 439b98af08b04400f8fd8a8dd19cd773c0c96532. Upstream code and its MIT notice are fetched at render time; no upstream demo footage or noncommercial guide text is redistributed. Kokoro narration and original procedural score. Clock sizes, accretion disk and spacetime diagram are schematic. The formula applies to hovering observers in Schwarzschild spacetime; no observer can hover at the horizon. Rates are normalized to the distant clock, not absolute time. The production workflow uploads only with privacyStatus=private and checks the authorized channel. No public automation changes.
