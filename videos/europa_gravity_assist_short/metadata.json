@@ -1,0 +1,112 @@
+{
+  "title": "How NASA Speeds Up Without Fuel: Gravity Assist #Shorts",
+  "description": "NASA confirmed Europa Clipper's Earth flyby on December 3, 2026. See how a moving planet exchanges orbital energy with a spacecraft. The 5 to 15 km/s example is an idealized limiting turn, not mission telemetry.\n\nSources:\nhttps://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/\nhttps://www.jpl.nasa.gov/news/nasas-europa-clipper-zooming-by-earth-on-way-to-jupiters-icy-moon/\nhttps://science.nasa.gov/mission/europa-clipper/earth-flyby/\n\n#NASA #EuropaClipper #GravityAssist #Physics #Shorts",
+  "tags": [
+    "gravity assist",
+    "Europa Clipper",
+    "NASA",
+    "orbital mechanics",
+    "space science",
+    "physics"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "thumbnail": {
+    "headline": [
+      "SPEED UP",
+      "WITHOUT FUEL?"
+    ],
+    "subtitle": "Gravity assist explained",
+    "motif": "space",
+    "artwork": [
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.36,
+          0.56
+        ],
+        "radius": 100
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.85,
+          0.15
+        ],
+        "radius": 65
+      },
+      {
+        "type": "line",
+        "color": "white",
+        "points": [
+          [
+            0.1,
+            0.9
+          ],
+          [
+            0.05,
+            0.65
+          ],
+          [
+            0.12,
+            0.38
+          ],
+          [
+            0.28,
+            0.25
+          ],
+          [
+            0.5,
+            0.3
+          ],
+          [
+            0.7,
+            0.18
+          ]
+        ],
+        "width": 9
+      },
+      {
+        "type": "line",
+        "color": "white",
+        "points": [
+          [
+            0.6,
+            0.17
+          ],
+          [
+            0.7,
+            0.18
+          ],
+          [
+            0.65,
+            0.29
+          ]
+        ],
+        "width": 9
+      },
+      {
+        "type": "text",
+        "color": "blue",
+        "at": [
+          0.36,
+          0.78
+        ],
+        "text": "EARTH",
+        "size": 42
+      },
+      {
+        "type": "text",
+        "color": "gold",
+        "at": [
+          0.85,
+          0.34
+        ],
+        "text": "JUPITER",
+        "size": 40
+      }
+    ]
+  }
+}
