@@ -1,0 +1,333 @@
+{
+  "title": "DBSCAN Explained Visually | Clustering Without Centers #Shorts",
+  "description": "Why do curved clusters confuse K-means? Watch DBSCAN discover two crescent-shaped groups using epsilon neighborhoods, core points, border points and density connectivity, with isolated points marked as noise. All clustering assignments are computed on an original 33-point example. Reference: https://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html\n\n#DBSCAN #Clustering #MachineLearning #DataScience #Shorts",
+  "tags": [
+    "DBSCAN",
+    "DBSCAN explained",
+    "density based clustering",
+    "machine learning",
+    "data science",
+    "clustering algorithms",
+    "K means vs DBSCAN",
+    "unsupervised learning"
+  ],
+  "thumbnail": {
+    "headline": [
+      "DBSCAN",
+      "FIND HIDDEN SHAPES"
+    ],
+    "subtitle": "Density beats distance to a center",
+    "motif": "chart",
+    "artwork": [
+      {
+        "type": "dot",
+        "at": [
+          0.6475000000000001,
+          0.5640000000000001
+        ],
+        "color": "blue",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.6417334198018194,
+          0.49724371981310567
+        ],
+        "color": "blue",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.6247228396175564,
+          0.43383487826473255
+        ],
+        "color": "blue",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.5973212409676469,
+          0.37695305944237995
+        ],
+        "color": "blue",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.5609026544275088,
+          0.32945055525959105
+        ],
+        "color": "blue",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.5172932599970383,
+          0.29370933962927426
+        ],
+        "color": "blue",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.4686798148099523,
+          0.2715216263454529
+        ],
+        "color": "blue",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.41750000000000004,
+          0.264
+        ],
+        "color": "blue",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.3663201851900477,
+          0.2715216263454529
+        ],
+        "color": "blue",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.3177067400029616,
+          0.29370933962927426
+        ],
+        "color": "blue",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.2740973455724913,
+          0.329450555259591
+        ],
+        "color": "blue",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.23767875903235325,
+          0.3769530594423798
+        ],
+        "color": "blue",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.21027716038244362,
+          0.4338348782647325
+        ],
+        "color": "blue",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.19326658019818055,
+          0.4972437198131057
+        ],
+        "color": "blue",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.1875,
+          0.5639999999999998
+        ],
+        "color": "blue",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.41750000000000004,
+          0.414
+        ],
+        "color": "gold",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.4232665801981806,
+          0.48075628018689426
+        ],
+        "color": "gold",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.44027716038244363,
+          0.5441651217352674
+        ],
+        "color": "gold",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.4676787590323531,
+          0.60104694055762
+        ],
+        "color": "gold",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.5040973455724913,
+          0.648549444740409
+        ],
+        "color": "gold",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.5477067400029616,
+          0.6842906603707257
+        ],
+        "color": "gold",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.5963201851900477,
+          0.706478373654547
+        ],
+        "color": "gold",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.6475000000000001,
+          0.714
+        ],
+        "color": "gold",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.6986798148099523,
+          0.706478373654547
+        ],
+        "color": "gold",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.7472932599970384,
+          0.6842906603707257
+        ],
+        "color": "gold",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.7909026544275087,
+          0.648549444740409
+        ],
+        "color": "gold",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.8273212409676468,
+          0.6010469405576201
+        ],
+        "color": "gold",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.8547228396175565,
+          0.5441651217352674
+        ],
+        "color": "gold",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.8717334198018194,
+          0.4807562801868942
+        ],
+        "color": "gold",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.8775000000000001,
+          0.41400000000000003
+        ],
+        "color": "gold",
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.13,
+          0.7889999999999999
+        ],
+        "color": "muted",
+        "radius": 11
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.8545,
+          0.22799999999999995
+        ],
+        "color": "muted",
+        "radius": 11
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.49800000000000005,
+          0.12
+        ],
+        "color": "muted",
+        "radius": 11
+      },
+      {
+        "type": "text",
+        "at": [
+          0.5,
+          0.94
+        ],
+        "text": "CLUSTERS WITHOUT CENTERS",
+        "color": "white",
+        "size": 33
+      }
+    ]
+  },
+  "categoryId": "27",
+  "defaultLanguage": "en"
+}
