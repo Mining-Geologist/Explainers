@@ -1,0 +1,325 @@
+{
+  "title": "Isolation Forest Explained Visually | How AI Detects Anomalies #Shorts",
+  "description": "How does AI identify unusual data without labeled anomalies? Follow actual random splits in an original 26-point dataset, then compare path lengths across 64 fully grown isolation trees. This simplified demonstration uses all points per tree and raw average path lengths; production Isolation Forest commonly uses subsampling and normalized anomaly scores. Reference: https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html\n\n#IsolationForest #AnomalyDetection #MachineLearning #DataScience #Shorts",
+  "tags": [
+    "isolation forest",
+    "isolation forest explained",
+    "anomaly detection",
+    "outlier detection",
+    "machine learning",
+    "data science",
+    "unsupervised learning",
+    "isolation tree"
+  ],
+  "thumbnail": {
+    "headline": [
+      "HOW AI FINDS",
+      "OUTLIERS"
+    ],
+    "subtitle": "Isolation Forest",
+    "motif": "forest",
+    "artwork": [
+      {
+        "type": "dot",
+        "at": [
+          0.15,
+          0.53
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.23299999999999998,
+          0.537
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.316,
+          0.544
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.399,
+          0.53
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.482,
+          0.537
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.159,
+          0.445
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.242,
+          0.452
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.325,
+          0.459
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.40800000000000003,
+          0.445
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.491,
+          0.452
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.16799999999999998,
+          0.36
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.251,
+          0.367
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.334,
+          0.374
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.41700000000000004,
+          0.36
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.5,
+          0.367
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.15,
+          0.275
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.23299999999999998,
+          0.28200000000000003
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.316,
+          0.28900000000000003
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.399,
+          0.275
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.482,
+          0.28200000000000003
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.159,
+          0.19
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.242,
+          0.197
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.325,
+          0.20400000000000001
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.40800000000000003,
+          0.19
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.491,
+          0.197
+        ],
+        "color": "blue",
+        "radius": 16
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.83,
+          0.18
+        ],
+        "color": "gold",
+        "radius": 31
+      },
+      {
+        "type": "line",
+        "points": [
+          [
+            0.61,
+            0.08
+          ],
+          [
+            0.61,
+            0.74
+          ]
+        ],
+        "color": "white",
+        "width": 7
+      },
+      {
+        "type": "line",
+        "points": [
+          [
+            0.1,
+            0.35
+          ],
+          [
+            0.61,
+            0.35
+          ]
+        ],
+        "color": "muted",
+        "width": 4
+      },
+      {
+        "type": "line",
+        "points": [
+          [
+            0.32,
+            0.08
+          ],
+          [
+            0.32,
+            0.35
+          ]
+        ],
+        "color": "muted",
+        "width": 4
+      },
+      {
+        "type": "text",
+        "at": [
+          0.8,
+          0.3
+        ],
+        "text": "1 CUT",
+        "color": "gold",
+        "size": 35
+      },
+      {
+        "type": "text",
+        "at": [
+          0.5,
+          0.85
+        ],
+        "text": "FIND THE ANOMALY",
+        "color": "white",
+        "size": 37
+      }
+    ]
+  },
+  "categoryId": "27",
+  "defaultLanguage": "en"
+}
