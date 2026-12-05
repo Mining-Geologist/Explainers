@@ -1,0 +1,779 @@
+{
+  "title": "Can 31 Dominoes Cover This Chessboard? | Math Puzzle #Shorts",
+  "description": "Two opposite corners disappear from an 8×8 chessboard. Can 31 dominoes tile the rest? Predict the answer, then discover the invariant that proves it.\nSources: https://math.hmc.edu/funfacts/dominoes-on-a-chessboard-2/ and https://www.cl.cam.ac.uk/~lp15/papers/Reports/mutil.pdf\n#MathPuzzle #Chessboard #LogicPuzzle #Shorts",
+  "tags": [
+    "chessboard puzzle",
+    "domino puzzle",
+    "mutilated chessboard",
+    "math puzzle",
+    "invariants",
+    "logic puzzle",
+    "visual curiosity"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "thumbnail": {
+    "headline": [
+      "31 DOMINOES",
+      "CAN THEY FIT?"
+    ],
+    "subtitle": "The chessboard puzzle",
+    "motif": "puzzle",
+    "artwork": [
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.215,
+          0.1
+        ],
+        "to": [
+          0.302,
+          0.187
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.31,
+          0.1
+        ],
+        "to": [
+          0.397,
+          0.187
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.405,
+          0.1
+        ],
+        "to": [
+          0.492,
+          0.187
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.5,
+          0.1
+        ],
+        "to": [
+          0.587,
+          0.187
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.595,
+          0.1
+        ],
+        "to": [
+          0.682,
+          0.187
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.6900000000000001,
+          0.1
+        ],
+        "to": [
+          0.777,
+          0.187
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.785,
+          0.1
+        ],
+        "to": [
+          0.872,
+          0.187
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.12,
+          0.195
+        ],
+        "to": [
+          0.207,
+          0.28200000000000003
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.215,
+          0.195
+        ],
+        "to": [
+          0.302,
+          0.28200000000000003
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.31,
+          0.195
+        ],
+        "to": [
+          0.397,
+          0.28200000000000003
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.405,
+          0.195
+        ],
+        "to": [
+          0.492,
+          0.28200000000000003
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.5,
+          0.195
+        ],
+        "to": [
+          0.587,
+          0.28200000000000003
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.595,
+          0.195
+        ],
+        "to": [
+          0.682,
+          0.28200000000000003
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.6900000000000001,
+          0.195
+        ],
+        "to": [
+          0.777,
+          0.28200000000000003
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.785,
+          0.195
+        ],
+        "to": [
+          0.872,
+          0.28200000000000003
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.12,
+          0.29000000000000004
+        ],
+        "to": [
+          0.207,
+          0.377
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.215,
+          0.29000000000000004
+        ],
+        "to": [
+          0.302,
+          0.377
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.31,
+          0.29000000000000004
+        ],
+        "to": [
+          0.397,
+          0.377
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.405,
+          0.29000000000000004
+        ],
+        "to": [
+          0.492,
+          0.377
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.5,
+          0.29000000000000004
+        ],
+        "to": [
+          0.587,
+          0.377
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.595,
+          0.29000000000000004
+        ],
+        "to": [
+          0.682,
+          0.377
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.6900000000000001,
+          0.29000000000000004
+        ],
+        "to": [
+          0.777,
+          0.377
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.785,
+          0.29000000000000004
+        ],
+        "to": [
+          0.872,
+          0.377
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.12,
+          0.385
+        ],
+        "to": [
+          0.207,
+          0.472
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.215,
+          0.385
+        ],
+        "to": [
+          0.302,
+          0.472
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.31,
+          0.385
+        ],
+        "to": [
+          0.397,
+          0.472
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.405,
+          0.385
+        ],
+        "to": [
+          0.492,
+          0.472
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.5,
+          0.385
+        ],
+        "to": [
+          0.587,
+          0.472
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.595,
+          0.385
+        ],
+        "to": [
+          0.682,
+          0.472
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.6900000000000001,
+          0.385
+        ],
+        "to": [
+          0.777,
+          0.472
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.785,
+          0.385
+        ],
+        "to": [
+          0.872,
+          0.472
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.12,
+          0.48
+        ],
+        "to": [
+          0.207,
+          0.567
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.215,
+          0.48
+        ],
+        "to": [
+          0.302,
+          0.567
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.31,
+          0.48
+        ],
+        "to": [
+          0.397,
+          0.567
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.405,
+          0.48
+        ],
+        "to": [
+          0.492,
+          0.567
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.5,
+          0.48
+        ],
+        "to": [
+          0.587,
+          0.567
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.595,
+          0.48
+        ],
+        "to": [
+          0.682,
+          0.567
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.6900000000000001,
+          0.48
+        ],
+        "to": [
+          0.777,
+          0.567
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.785,
+          0.48
+        ],
+        "to": [
+          0.872,
+          0.567
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.12,
+          0.575
+        ],
+        "to": [
+          0.207,
+          0.662
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.215,
+          0.575
+        ],
+        "to": [
+          0.302,
+          0.662
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.31,
+          0.575
+        ],
+        "to": [
+          0.397,
+          0.662
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.405,
+          0.575
+        ],
+        "to": [
+          0.492,
+          0.662
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.5,
+          0.575
+        ],
+        "to": [
+          0.587,
+          0.662
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.595,
+          0.575
+        ],
+        "to": [
+          0.682,
+          0.662
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.6900000000000001,
+          0.575
+        ],
+        "to": [
+          0.777,
+          0.662
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.785,
+          0.575
+        ],
+        "to": [
+          0.872,
+          0.662
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.12,
+          0.67
+        ],
+        "to": [
+          0.207,
+          0.757
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.215,
+          0.67
+        ],
+        "to": [
+          0.302,
+          0.757
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.31,
+          0.67
+        ],
+        "to": [
+          0.397,
+          0.757
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.405,
+          0.67
+        ],
+        "to": [
+          0.492,
+          0.757
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.5,
+          0.67
+        ],
+        "to": [
+          0.587,
+          0.757
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.595,
+          0.67
+        ],
+        "to": [
+          0.682,
+          0.757
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.6900000000000001,
+          0.67
+        ],
+        "to": [
+          0.777,
+          0.757
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.785,
+          0.67
+        ],
+        "to": [
+          0.872,
+          0.757
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.12,
+          0.765
+        ],
+        "to": [
+          0.207,
+          0.852
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.215,
+          0.765
+        ],
+        "to": [
+          0.302,
+          0.852
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.31,
+          0.765
+        ],
+        "to": [
+          0.397,
+          0.852
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.405,
+          0.765
+        ],
+        "to": [
+          0.492,
+          0.852
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.5,
+          0.765
+        ],
+        "to": [
+          0.587,
+          0.852
+        ]
+      },
+      {
+        "type": "box",
+        "color": "blue",
+        "from": [
+          0.595,
+          0.765
+        ],
+        "to": [
+          0.682,
+          0.852
+        ]
+      },
+      {
+        "type": "box",
+        "color": "white",
+        "from": [
+          0.6900000000000001,
+          0.765
+        ],
+        "to": [
+          0.777,
+          0.852
+        ]
+      },
+      {
+        "type": "text",
+        "color": "gold",
+        "at": [
+          0.5,
+          0.94
+        ],
+        "text": "31 DOMINOES?",
+        "size": 0.075
+      }
+    ]
+  }
+}
