@@ -1,0 +1,292 @@
+{
+  "title": "Reinforcement Learning Explained Visually | How AI Learns #Shorts",
+  "description": "How does an AI learn without labeled answers? Watch an original gridworld agent explore, receive rewards and learn a policy using real tabular Q-learning. The demonstrated Q updates and 300 training episodes are computed using a fixed random seed. The maze is a simplified example; not every reinforcement learning method uses Q-learning. Reference: Sutton & Barto, Reinforcement Learning: An Introduction, 2nd ed., section 6.5, https://mitpress.ublish.com/book/reinforcement-learning-an-introduction-2\n\n#ReinforcementLearning #QLearning #MachineLearning #AI #Shorts",
+  "tags": [
+    "reinforcement learning",
+    "Q learning",
+    "reinforcement learning explained",
+    "machine learning",
+    "artificial intelligence",
+    "gridworld",
+    "exploration exploitation",
+    "AI agent",
+    "Manim"
+  ],
+  "thumbnail": {
+    "headline": [
+      "HOW AI",
+      "LEARNS"
+    ],
+    "subtitle": "Reinforcement learning",
+    "motif": "geometry",
+    "artwork": [
+      {
+        "type": "box",
+        "from": [
+          0.08499999999999999,
+          0.07500000000000001
+        ],
+        "to": [
+          0.275,
+          0.265
+        ],
+        "color": "blue"
+      },
+      {
+        "type": "box",
+        "from": [
+          0.29500000000000004,
+          0.07500000000000001
+        ],
+        "to": [
+          0.485,
+          0.265
+        ],
+        "color": "blue"
+      },
+      {
+        "type": "box",
+        "from": [
+          0.505,
+          0.07500000000000001
+        ],
+        "to": [
+          0.695,
+          0.265
+        ],
+        "color": "blue"
+      },
+      {
+        "type": "box",
+        "from": [
+          0.7150000000000001,
+          0.07500000000000001
+        ],
+        "to": [
+          0.905,
+          0.265
+        ],
+        "color": "blue"
+      },
+      {
+        "type": "box",
+        "from": [
+          0.08499999999999999,
+          0.28500000000000003
+        ],
+        "to": [
+          0.275,
+          0.475
+        ],
+        "color": "blue"
+      },
+      {
+        "type": "box",
+        "from": [
+          0.29500000000000004,
+          0.28500000000000003
+        ],
+        "to": [
+          0.485,
+          0.475
+        ],
+        "color": "muted"
+      },
+      {
+        "type": "box",
+        "from": [
+          0.505,
+          0.28500000000000003
+        ],
+        "to": [
+          0.695,
+          0.475
+        ],
+        "color": "muted"
+      },
+      {
+        "type": "box",
+        "from": [
+          0.7150000000000001,
+          0.28500000000000003
+        ],
+        "to": [
+          0.905,
+          0.475
+        ],
+        "color": "blue"
+      },
+      {
+        "type": "box",
+        "from": [
+          0.08499999999999999,
+          0.495
+        ],
+        "to": [
+          0.275,
+          0.6849999999999999
+        ],
+        "color": "blue"
+      },
+      {
+        "type": "box",
+        "from": [
+          0.29500000000000004,
+          0.495
+        ],
+        "to": [
+          0.485,
+          0.6849999999999999
+        ],
+        "color": "blue"
+      },
+      {
+        "type": "box",
+        "from": [
+          0.505,
+          0.495
+        ],
+        "to": [
+          0.695,
+          0.6849999999999999
+        ],
+        "color": "blue"
+      },
+      {
+        "type": "box",
+        "from": [
+          0.7150000000000001,
+          0.495
+        ],
+        "to": [
+          0.905,
+          0.6849999999999999
+        ],
+        "color": "blue"
+      },
+      {
+        "type": "box",
+        "from": [
+          0.08499999999999999,
+          0.7050000000000001
+        ],
+        "to": [
+          0.275,
+          0.895
+        ],
+        "color": "blue"
+      },
+      {
+        "type": "box",
+        "from": [
+          0.29500000000000004,
+          0.7050000000000001
+        ],
+        "to": [
+          0.485,
+          0.895
+        ],
+        "color": "blue"
+      },
+      {
+        "type": "box",
+        "from": [
+          0.505,
+          0.7050000000000001
+        ],
+        "to": [
+          0.695,
+          0.895
+        ],
+        "color": "blue"
+      },
+      {
+        "type": "box",
+        "from": [
+          0.7150000000000001,
+          0.7050000000000001
+        ],
+        "to": [
+          0.905,
+          0.895
+        ],
+        "color": "blue"
+      },
+      {
+        "type": "line",
+        "points": [
+          [
+            0.18,
+            0.8
+          ],
+          [
+            0.39,
+            0.8
+          ],
+          [
+            0.6,
+            0.8
+          ],
+          [
+            0.81,
+            0.8
+          ],
+          [
+            0.81,
+            0.59
+          ],
+          [
+            0.81,
+            0.38
+          ],
+          [
+            0.81,
+            0.17
+          ]
+        ],
+        "color": "gold",
+        "width": 14
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.18,
+          0.8
+        ],
+        "color": "white",
+        "radius": 29
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.81,
+          0.17
+        ],
+        "color": "gold",
+        "radius": 31
+      },
+      {
+        "type": "text",
+        "at": [
+          0.39,
+          0.59
+        ],
+        "text": "−5",
+        "color": "white",
+        "size": 42
+      },
+      {
+        "type": "text",
+        "at": [
+          0.5,
+          0.93
+        ],
+        "text": "LEARN FROM REWARDS",
+        "color": "gold",
+        "size": 35
+      }
+    ]
+  },
+  "categoryId": "27",
+  "defaultLanguage": "en"
+}
