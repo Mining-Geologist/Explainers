@@ -7,7 +7,7 @@ from videos.logistic_regression_short.narration import NARRATION
 def prob(x): return 1/(1+np.exp(-(x-3)))
 assert np.allclose([prob(1),prob(3),prob(5)],[.119202922,.5,.880797078])
 def plot():
-    a=axes([0,6,1],[-.4,1.4,.2],.45,3.15,2.65)
+    a=axes([0,6,1],[-.4,1.4,.2],.45,2.65,2.65)
     a.shift(RIGHT*.12)
     return a,VGroup(ticks(a,[1,3,5],-.4),yticks(a,[0,.5,1]))
 def curve(a):
@@ -15,7 +15,7 @@ def curve(a):
 def dots(a):
     return VGroup(*[Dot(a.c2p(x,y),radius=.075,color=S.BLUE if y==0 else S.YELLOW) for x,y in [(0.5,0),(1.4,0),(2.4,0),(3.6,1),(4.6,1),(5.5,1)]])
 def base(scene,heading):
-    a,t=plot();scene.add(title(heading),a,t,sub("Study hours",-1.57),sub("Probability of passing",2.38))
+    a,t=plot();scene.add(title(heading),a,t,sub("Study hours",-1.35),sub("Probability of passing",2.38))
     return a
 class S1_Problem(CheckedPortraitScene):
     def construct(self):
@@ -38,7 +38,7 @@ class S2_Curve(CheckedPortraitScene):
             self.play(Write(f),run_time=1)
         with self.beat(n[1],"The sigmoid"):
             self.play(ReplacementTransform(l,curve(a)),run_time=2.5)
-            self.play(FadeOut(f),FadeIn(at(eq(r"p=\frac{1}{1+e^{-z}}",S.YELLOW,.75),-.12,-2.05)),run_time=1)
+            self.play(FadeOut(f),FadeIn(at(eq(r"p=\frac{1}{1+e^{-z}}",S.YELLOW,.60),-.12,-2.03)),run_time=1)
 class S3_Predict(CheckedPortraitScene):
     def construct(self):
         n=NARRATION["S3_Predict"];a=base(self,"Read the probability")
