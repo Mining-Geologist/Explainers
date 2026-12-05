@@ -1,0 +1,356 @@
+{
+  "title": "This Box Looks Full... Geometry Fits 254 More Oranges! #Shorts",
+  "description": "How can the same cube fit 1,000, 1,186 or 1,254 identical spheres? See square layers, offset square layers and staggered hexagonal layers in an original shaded 3D-style animation. The cube is ten sphere diameters on each side; coordinates, containment and non-overlap are verified in the simulation. These are three valid constructions, not a proof of optimal packing in a finite cube. Ideal equal spheres are used, not irregular real fruit. Background reading: https://en.wikipedia.org/wiki/Close-packing_of_equal_spheres\n\n#Geometry #Math #Curiosity #SpherePacking #Shorts",
+  "tags": [
+    "sphere packing",
+    "orange packing",
+    "geometry",
+    "math puzzle",
+    "how many oranges fit",
+    "hexagonal packing",
+    "science shorts",
+    "visual curiosity"
+  ],
+  "thumbnail": {
+    "headline": [
+      "THIS BOX",
+      "ISN'T FULL"
+    ],
+    "subtitle": "Geometry fits 254 more",
+    "motif": "geometry",
+    "artwork": [
+      {
+        "type": "dot",
+        "at": [
+          0.11,
+          0.22
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.225,
+          0.22
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.34,
+          0.22
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.455,
+          0.22
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.5700000000000001,
+          0.22
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.685,
+          0.22
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.165,
+          0.32
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.28,
+          0.32
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.395,
+          0.32
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.51,
+          0.32
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.6250000000000001,
+          0.32
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.7400000000000001,
+          0.32
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.11,
+          0.42000000000000004
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.225,
+          0.42000000000000004
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.34,
+          0.42000000000000004
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.455,
+          0.42000000000000004
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.5700000000000001,
+          0.42000000000000004
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.685,
+          0.42000000000000004
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.165,
+          0.52
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.28,
+          0.52
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.395,
+          0.52
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.51,
+          0.52
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.6250000000000001,
+          0.52
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.7400000000000001,
+          0.52
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.11,
+          0.62
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.225,
+          0.62
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.34,
+          0.62
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.455,
+          0.62
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.5700000000000001,
+          0.62
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.685,
+          0.62
+        ],
+        "color": "gold",
+        "radius": 20
+      },
+      {
+        "type": "line",
+        "points": [
+          [
+            0.07,
+            0.17
+          ],
+          [
+            0.84,
+            0.17
+          ],
+          [
+            0.9,
+            0.11
+          ],
+          [
+            0.9,
+            0.7
+          ],
+          [
+            0.84,
+            0.76
+          ],
+          [
+            0.07,
+            0.76
+          ],
+          [
+            0.07,
+            0.17
+          ]
+        ],
+        "color": "white",
+        "width": 5
+      },
+      {
+        "type": "line",
+        "points": [
+          [
+            0.84,
+            0.17
+          ],
+          [
+            0.84,
+            0.76
+          ]
+        ],
+        "color": "muted",
+        "width": 4
+      },
+      {
+        "type": "text",
+        "at": [
+          0.5,
+          0.89
+        ],
+        "text": "1,000 → 1,254",
+        "color": "gold",
+        "size": 46
+      }
+    ]
+  },
+  "categoryId": "27",
+  "defaultLanguage": "en"
+}
