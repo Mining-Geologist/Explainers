@@ -1,0 +1,639 @@
+{
+  "title": "How Much Space Would All Humans Occupy? #Shorts",
+  "description": "Imagine every human standing in one square. Using a rounded mid-2026 population of 8.3 billion and an illustrative standing footprint of 0.25 m² per person, the total is 2,075 km², or a square about 45.55 km wide. This is a geometric thought experiment, not a safe crowd density or an estimate of living space. Large crowd graphics are illustrative, not literal individual counts. Population source: United Nations World Population Prospects 2024, https://population.un.org/wpp/ ; 2026 projection https://populationmatters.org/the-facts-numbers/ . Marathon distance: 42.195 km.\n\n#Curiosity #Math #Science #Population #Shorts",
+  "tags": [
+    "world population",
+    "how much space",
+    "curiosity",
+    "what if",
+    "scale comparison",
+    "math",
+    "science shorts",
+    "visual curiosity"
+  ],
+  "thumbnail": {
+    "headline": [
+      "ALL HUMANS",
+      "ONE SQUARE"
+    ],
+    "subtitle": "How much space?",
+    "motif": "geometry",
+    "artwork": [
+      {
+        "type": "dot",
+        "at": [
+          0.17,
+          0.13
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.263,
+          0.13
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.356,
+          0.13
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.44900000000000007,
+          0.13
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.542,
+          0.13
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.635,
+          0.13
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.7280000000000001,
+          0.13
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.8210000000000001,
+          0.13
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.17,
+          0.20800000000000002
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.263,
+          0.20800000000000002
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.356,
+          0.20800000000000002
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.44900000000000007,
+          0.20800000000000002
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.542,
+          0.20800000000000002
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.635,
+          0.20800000000000002
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.7280000000000001,
+          0.20800000000000002
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.8210000000000001,
+          0.20800000000000002
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.17,
+          0.28600000000000003
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.263,
+          0.28600000000000003
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.356,
+          0.28600000000000003
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.44900000000000007,
+          0.28600000000000003
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.542,
+          0.28600000000000003
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.635,
+          0.28600000000000003
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.7280000000000001,
+          0.28600000000000003
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.8210000000000001,
+          0.28600000000000003
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.17,
+          0.364
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.263,
+          0.364
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.356,
+          0.364
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.44900000000000007,
+          0.364
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.542,
+          0.364
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.635,
+          0.364
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.7280000000000001,
+          0.364
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.8210000000000001,
+          0.364
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.17,
+          0.442
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.263,
+          0.442
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.356,
+          0.442
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.44900000000000007,
+          0.442
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.542,
+          0.442
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.635,
+          0.442
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.7280000000000001,
+          0.442
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.8210000000000001,
+          0.442
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.17,
+          0.52
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.263,
+          0.52
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.356,
+          0.52
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.44900000000000007,
+          0.52
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.542,
+          0.52
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.635,
+          0.52
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.7280000000000001,
+          0.52
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.8210000000000001,
+          0.52
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.17,
+          0.598
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.263,
+          0.598
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.356,
+          0.598
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.44900000000000007,
+          0.598
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.542,
+          0.598
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.635,
+          0.598
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.7280000000000001,
+          0.598
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.8210000000000001,
+          0.598
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.17,
+          0.676
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.263,
+          0.676
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.356,
+          0.676
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.44900000000000007,
+          0.676
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.542,
+          0.676
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.635,
+          0.676
+        ],
+        "color": "gold",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.7280000000000001,
+          0.676
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.8210000000000001,
+          0.676
+        ],
+        "color": "blue",
+        "radius": 10
+      },
+      {
+        "type": "line",
+        "points": [
+          [
+            0.12,
+            0.09
+          ],
+          [
+            0.87,
+            0.09
+          ],
+          [
+            0.87,
+            0.73
+          ],
+          [
+            0.12,
+            0.73
+          ],
+          [
+            0.12,
+            0.09
+          ]
+        ],
+        "color": "white",
+        "width": 5
+      },
+      {
+        "type": "text",
+        "at": [
+          0.5,
+          0.84
+        ],
+        "text": "8.3 BILLION",
+        "color": "gold",
+        "size": 48
+      }
+    ]
+  },
+  "categoryId": "27",
+  "defaultLanguage": "en"
+}
