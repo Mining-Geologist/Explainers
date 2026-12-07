@@ -1,0 +1,124 @@
+{
+  "title": "How Heavy Is a Cloud? Guess Before the Reveal! #Shorts",
+  "description": "How much liquid water is inside a fluffy cumulus cloud? Guess, then zoom from tiny droplets to a cubic kilometre. This illustrative estimate assumes a volume of 1 km³ and liquid water content of 0.5 g/m³, giving 500,000 kg (500 metric tonnes), equivalent to 100 hypothetical 5-tonne elephants. Real clouds vary widely; this is the mass of liquid water only, excluding air. Droplets and cloud geometry are schematic. Sources:\nhttps://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh?fact=53aaece4-typical-cumulus-carries-water\nhttps://www.loc.gov/everyday-mysteries/categories/meteorology-climatology/item/how-much-does-a-cloud-weigh/\n\n#Curiosity #Science #Clouds #Weather #Shorts",
+  "tags": [
+    "how much does a cloud weigh",
+    "cloud weight",
+    "cumulus clouds",
+    "weather science",
+    "curiosity quiz",
+    "science shorts",
+    "what if",
+    "visual curiosity"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "thumbnail": {
+    "headline": [
+      "HOW HEAVY",
+      "IS A CLOUD?"
+    ],
+    "subtitle": "Guess before the reveal",
+    "motif": "geometry",
+    "artwork": [
+      {
+        "type": "dot",
+        "at": [
+          0.2,
+          0.4
+        ],
+        "radius": 55,
+        "color": "white"
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.32,
+          0.33
+        ],
+        "radius": 73,
+        "color": "white"
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.45,
+          0.23
+        ],
+        "radius": 88,
+        "color": "white"
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.59,
+          0.31
+        ],
+        "radius": 76,
+        "color": "white"
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.72,
+          0.4
+        ],
+        "radius": 60,
+        "color": "white"
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.44,
+          0.43
+        ],
+        "radius": 84,
+        "color": "white"
+      },
+      {
+        "type": "dot",
+        "at": [
+          0.57,
+          0.44
+        ],
+        "radius": 72,
+        "color": "white"
+      },
+      {
+        "type": "line",
+        "points": [
+          [
+            0.2,
+            0.6
+          ],
+          [
+            0.72,
+            0.6
+          ]
+        ],
+        "color": "blue",
+        "width": 5
+      },
+      {
+        "type": "text",
+        "at": [
+          0.48,
+          0.77
+        ],
+        "text": "HOW HEAVY?",
+        "color": "gold",
+        "size": 49
+      },
+      {
+        "type": "text",
+        "at": [
+          0.86,
+          0.29
+        ],
+        "text": "?",
+        "color": "gold",
+        "size": 96
+      }
+    ]
+  }
+}
