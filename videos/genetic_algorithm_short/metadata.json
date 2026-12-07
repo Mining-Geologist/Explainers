@@ -1,0 +1,187 @@
+{
+  "title": "Can Rockets Evolve? Genetic Algorithms Explained Visually #Shorts",
+  "description": "Watch 48 simulated rockets evolve a route through two obstacles using a real, seeded genetic algorithm. Each chromosome encodes 14 discrete steering instructions. Tournament selection, one-point crossover, 6.5% per-gene mutation and two elite survivors drive the simulation. Generation 0 has no successful flights; generation 8 finds the first solution, and 18 of 48 reach the target at generation 20 (seed 0). This is a simplified discrete route problem, not a real rocket flight model. Outcomes vary with random seed and fitness design. Background: https://en.wikipedia.org/wiki/Genetic_algorithm\n\n#GeneticAlgorithm #MachineLearning #AI #Optimization #Shorts",
+  "tags": [
+    "genetic algorithm",
+    "genetic algorithms explained",
+    "evolutionary algorithm",
+    "machine learning",
+    "AI evolution",
+    "crossover mutation selection",
+    "optimization",
+    "visual curiosity",
+    "science shorts"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "thumbnail": {
+    "headline": [
+      "CAN ROCKETS",
+      "EVOLVE?"
+    ],
+    "subtitle": "48 rockets. One target.",
+    "motif": "network",
+    "artwork": [
+      {
+        "type": "box",
+        "from": [
+          0.12,
+          0.08
+        ],
+        "to": [
+          0.88,
+          0.83
+        ],
+        "color": "muted"
+      },
+      {
+        "type": "line",
+        "color": "white",
+        "points": [
+          [
+            0.12,
+            0.33
+          ],
+          [
+            0.29,
+            0.33
+          ]
+        ],
+        "width": 10
+      },
+      {
+        "type": "line",
+        "color": "white",
+        "points": [
+          [
+            0.71,
+            0.33
+          ],
+          [
+            0.88,
+            0.33
+          ]
+        ],
+        "width": 10
+      },
+      {
+        "type": "line",
+        "color": "white",
+        "points": [
+          [
+            0.12,
+            0.6
+          ],
+          [
+            0.29,
+            0.6
+          ]
+        ],
+        "width": 10
+      },
+      {
+        "type": "line",
+        "color": "white",
+        "points": [
+          [
+            0.49,
+            0.6
+          ],
+          [
+            0.88,
+            0.6
+          ]
+        ],
+        "width": 10
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.5,
+            0.79
+          ],
+          [
+            0.42,
+            0.7
+          ],
+          [
+            0.61,
+            0.6
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.5,
+            0.79
+          ],
+          [
+            0.62,
+            0.69
+          ],
+          [
+            0.7,
+            0.6
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.5,
+            0.79
+          ],
+          [
+            0.36,
+            0.6
+          ],
+          [
+            0.47,
+            0.51
+          ],
+          [
+            0.62,
+            0.33
+          ],
+          [
+            0.57,
+            0.2
+          ],
+          [
+            0.5,
+            0.12
+          ]
+        ],
+        "width": 10
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.5,
+          0.12
+        ],
+        "radius": 19
+      },
+      {
+        "type": "text",
+        "color": "white",
+        "at": [
+          0.5,
+          0.92
+        ],
+        "text": "GEN 0 → 20",
+        "size": 36
+      }
+    ]
+  }
+}
