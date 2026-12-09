@@ -171,7 +171,7 @@ def weight_image(progress=1.):
     center=350;d.line((20,center,740,center),fill=rgba(DIM),width=2)
     count=min(len(W),int(np.ceil(progress*len(W))))
     for i,v in enumerate(W[:count]):
-        x=23+i*9.8;y=center-v*22
+        x=23+i*9.8;y=center-v*(245/max(1.,np.max(np.abs(W))))
         d.rectangle((x,min(center,y),x+7,max(center,y)),fill=rgba(GOLD if v>0 else BLUE))
     ink(d,20,620,f"Max residual  {RES:.2e}",36,TEAL,True,True)
     ink(d,20,680,f"Condition no. {COND:.2e}",32,WHITE,False,True)
@@ -259,9 +259,10 @@ def lab(s,size=34,col=S.WHITE,w=5.85,bold=False):
 def place(m,x,y):return m.move_to([x,y,0])
 def tx(s,x=RX,y=0,size=34,col=S.WHITE,w=5.85,bold=False):
     return place(lab(s,size,col,w,bold),x,y)
-def math(s,x=RX,y=0,w=5.85,scale=1.03,col=S.WHITE):
+def math(s,x=RX,y=0,w=5.85,scale=1.03,col=S.WHITE,h=.76):
     m=MathTex(s,color=col).scale(scale)
     if m.width>w:m.scale_to_fit_width(w)
+    if m.height>h:m.scale_to_fit_height(h)
     return place(m,x,y)
 def pic(fn,x=LX,w=5.72,**kw):
     return ImageMobject(fn(**kw)).scale_to_fit_width(w).move_to([x,-.05,0])
@@ -391,8 +392,14 @@ class S3_Kernels(Chapter):
             animate(self,img,radial_image,"length",1.5,1.,dur(t,cap=5))
         with self.beat(n[3],"Different kernels produce different fields") as t:
             self.play(*[FadeOut(m) for m in self.mobjects if isinstance(m,MathTex)],run_time=.4)
-            rows=VGroup(math(r"\sqrt{1+(r/\ell)^2}",RX,1.35),tx("Multiquadric",RX,.75,27,S.GREY),math(r"\frac{1}{\sqrt{1+(r/\ell)^2}}",RX,-.2),tx("Inverse multiquadric",RX,-.85,27,S.GREY),math(r"r^2\log r",RX,-1.65),tx("Thin-plate spline",RX,-2.2,27,S.GREY))
-            self.play(LaggedStart(*[FadeIn(m) for m in rows],lag_ratio=.15),run_time=2.3)
+            # Position each label relative to the actual equation bounds, not fixed offsets.
+            pairs=[(r"\sqrt{1+(r/\ell)^2}","Multiquadric"),
+                   (r"\frac{1}{\sqrt{1+(r/\ell)^2}}","Inverse multiquadric"),
+                   (r"r^2\log r","Thin-plate spline")]
+            rows=VGroup(*[VGroup(math(eq,scale=1.04,h=.72),lab(name,27,S.GREY)).arrange(DOWN,buff=.22)
+                          for eq,name in pairs]).arrange(DOWN,buff=.36).move_to([RX,-.12,0])
+            if rows.height>4.95:rows.scale_to_fit_height(4.95)
+            self.play(LaggedStart(*[FadeIn(m) for m in rows],lag_ratio=.20),run_time=2.3)
             animate(self,img,radial_image,"length",1.,.6,dur(t,cap=5))
 class S4_Solve(Chapter):
     def construct(self):
@@ -534,7 +541,8 @@ class S7_Cubes(Chapter):
             img=replace_pic(self,img,square_image,stage=2,ambiguous=True)
             out=pic(square_image,x=RX,stage=3,ambiguous=True)
             self.play(FadeIn(out),run_time=.6)
-            self.play(Indicate(img,color=S.TEAL),Indicate(out,color=S.YELLOW),run_time=1.2)
+            self.play(Create(SurroundingRectangle(img,color=S.TEAL,buff=.04,stroke_width=2)),Create(SurroundingRectangle(out,color=S.YELLOW,buff=.04,stroke_width=2)),run_time=.6)
+            self.play(*[FadeOut(m) for m in self.mobjects if isinstance(m,SurroundingRectangle)],run_time=.45)
             self.wait(1.)
             self.play(FadeOut(out),run_time=.35)
             bil=math(r"g(u,v)=a(1-u)(1-v)+bu(1-v)+cuv+d(1-u)v",RX,.9,w=5.75)
@@ -601,8 +609,9 @@ class S9_LiveMesh(Chapter):
             self.play(LaggedStart(*[FadeIn(m) for m in stats],lag_ratio=.25),run_time=1.25)
             animate(self,img,mesh_image,"angle",.65,2.15,dur(t,cap=9),res=12,wire=True)
         with self.beat(n[4],"Same fitted field; finer grid") as t:
-            fine=pic(mesh_image,x=RX,res=24,angle=2.15,wire=True)
-            self.play(FadeOut(stats),FadeIn(fine),run_time=.65)
+            fine=pic(mesh_image,x=RX,w=5.42,res=24,angle=2.15,wire=True)
+            self.play(img.animate.scale_to_fit_width(5.42),run_time=.3)
+            self.play(*[FadeOut(m) for m in stats],FadeIn(fine),run_time=.65)
             # Keep both meshes side by side for the resolution comparison.
             self.play(FadeIn(tx("452 triangles",LX,-2.93,26,S.WHITE,bold=True)),FadeIn(tx("1,816 triangles",RX,-2.93,26,S.TEAL,bold=True)),run_time=.6)
             frames=max(1,int(dur(t,cap=8)*24));last=[None]
@@ -620,7 +629,7 @@ class S9_LiveMesh(Chapter):
             self.play(LaggedStart(*[FadeIn(m,shift=RIGHT*.1) for m in steps],lag_ratio=.2),run_time=1.5)
             animate(self,fine,mesh_image,"angle",3.45,6.2,dur(t,cap=16),res=24,wire=False)
         with self.beat(n[6],"Mesh resolution is not reconstruction accuracy") as t:
-            self.play(FadeOut(steps),run_time=.45)
+            self.play(*[FadeOut(m) for m in steps],run_time=.45)
             summary=VGroup(tx("The field is the model.",LX,1.15,40,S.WHITE,bold=True),tx("The mesh is its approximation.",LX,.15,34,S.TEAL,bold=True),math(r"\{\mathbf{x}:f(\mathbf{x})=0\}",LX,-1.2,col=S.YELLOW,scale=1.2))
             self.play(LaggedStart(*[FadeIn(m) for m in summary],lag_ratio=.3),run_time=1.4)
             animate(self,fine,mesh_image,"angle",6.2,9.8,dur(t,cap=16),res=24,wire=False)

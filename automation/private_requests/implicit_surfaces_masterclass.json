@@ -1,5 +1,7 @@
 {
   "topic": "implicit_surfaces_masterclass",
   "category": "science",
-  "visibility": "private"
+  "visibility": "private",
+  "revision": 2,
+  "reason": "Fix kernel label overlap and equation height limits; retry private render"
 }

@@ -25,7 +25,7 @@ jobs:
           import ast,json,os,re,subprocess
           from pathlib import Path
           before,after=os.environ["BEFORE"],os.environ["AFTER"]
-          changed=subprocess.check_output(["git","diff","--name-only","--diff-filter=A",before,after,"--","automation/private_requests/"],text=True).splitlines()
+          changed=subprocess.check_output(["git","diff","--name-only","--diff-filter=AM",before,after,"--","automation/private_requests/"],text=True).splitlines()
           topics=[]
           for p in changed:
               if not re.fullmatch(r"automation/private_requests/[a-z][a-z0-9_]*\.json",p): continue
