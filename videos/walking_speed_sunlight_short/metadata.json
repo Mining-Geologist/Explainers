@@ -1,0 +1,76 @@
+{
+  "title": "What If Sunlight Traveled at Walking Speed? #Shorts",
+  "description": "A hypothetical signal traveling at 1.4 m/s takes about 3,386 years to cross one astronomical unit. Real light takes 499 seconds. Distances and planet sizes in the illustration are schematic. This is a kinematic comparison, not a change to fundamental physics. Sources: https://physics.nist.gov/cuu/Constants/Value/c.html and https://science.nasa.gov/learn/basics-of-space-flight/units/ . What-if inspiration: https://what-if.xkcd.com/archive/ (Sunless Earth). Original animation. #Physics #Space #WhatIf #Shorts",
+  "tags": [
+    "speed of light",
+    "sunlight",
+    "walking speed",
+    "physics",
+    "space",
+    "what if"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "thumbnail": {
+    "headline": [
+      "IF LIGHT",
+      "COULD WALK"
+    ],
+    "subtitle": "Sun to Earth: how long?",
+    "motif": "space",
+    "artwork": [
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.22,
+          0.35
+        ],
+        "radius": 100
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.82,
+          0.35
+        ],
+        "radius": 48
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.37,
+            0.35
+          ],
+          [
+            0.72,
+            0.35
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "dot",
+        "color": "white",
+        "at": [
+          0.42,
+          0.35
+        ],
+        "radius": 15
+      },
+      {
+        "type": "text",
+        "color": "gold",
+        "at": [
+          0.5,
+          0.72
+        ],
+        "text": "HOW LONG?",
+        "size": 65
+      }
+    ]
+  }
+}
