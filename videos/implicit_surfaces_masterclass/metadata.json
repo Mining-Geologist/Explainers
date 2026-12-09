@@ -1,0 +1,75 @@
+{
+  "title": "How Math Creates 3D Surfaces | RBF Interpolation & Marching Cubes",
+  "description": "A complete visual introduction to implicit surfaces, Gaussian radial basis function (RBF) interpolation, and marching cubes. Start with scalar fields and level sets, derive the two-point RBF system, generalize to the kernel matrix, learn edge interpolation and cube cases, then watch a real numerical reconstruction from 72 signed scattered observations. Actual 12³ and 24³ cube grids produce closed meshes with 452 and 1,816 triangles. The independent teaching case generator handles unambiguous faces only and rejects ambiguous patterns; it is not a general MC33 implementation. The reconstructed field is an inference, not unique ground truth.\n\nReferences:\nSciPy RBFInterpolator: https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.RBFInterpolator.html\nLorensen and Cline (1987): https://doi.org/10.1145/37401.37422\nNielson and Hamann (1991): https://doi.org/10.1109/VISUAL.1991.175782\n\n#RBF #MarchingCubes #ImplicitSurfaces #ComputerGraphics #Math",
+  "tags": [
+    "radial basis functions",
+    "RBF interpolation",
+    "marching cubes",
+    "implicit surfaces",
+    "isosurface extraction",
+    "surface reconstruction",
+    "scalar fields",
+    "numerical methods",
+    "computer graphics",
+    "3D mesh",
+    "scientific visualization",
+    "visual math"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "thumbnail": {
+    "headline": [
+      "FROM POINTS",
+      "TO SURFACES"
+    ],
+    "subtitle": "RBF + Marching Cubes",
+    "motif": "geometry",
+    "artwork": [
+      {
+        "type": "line",
+        "color": "white",
+        "points": [
+          [
+            0.1,
+            0.6
+          ],
+          [
+            0.28,
+            0.4
+          ],
+          [
+            0.45,
+            0.55
+          ],
+          [
+            0.62,
+            0.35
+          ],
+          [
+            0.88,
+            0.5
+          ]
+        ],
+        "width": 9
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.25,
+          0.28
+        ],
+        "radius": 18
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.6,
+          0.73
+        ],
+        "radius": 18
+      }
+    ]
+  }
+}

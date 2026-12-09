@@ -1,0 +1,325 @@
+name: Implicit surfaces masterclass private review
+on:
+  push:
+    branches: [main]
+    paths: ['automation/private_requests/implicit_surfaces_masterclass.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      topics: ${{ steps.plan.outputs.topics }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: plan
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import ast,json,os,re,subprocess
+          from pathlib import Path
+          before,after=os.environ["BEFORE"],os.environ["AFTER"]
+          changed=subprocess.check_output(["git","diff","--name-only","--diff-filter=A",before,after,"--","automation/private_requests/"],text=True).splitlines()
+          topics=[]
+          for p in changed:
+              if not re.fullmatch(r"automation/private_requests/[a-z][a-z0-9_]*\.json",p): continue
+              data=json.loads(Path(p).read_text())
+              topic=Path(p).stem
+              assert data["topic"]==topic and data["category"] in ("trending","fun","science")
+              assert data["visibility"]=="private"
+              folder=Path("videos")/topic
+              for name in ("script.md","metadata.json","scenes.py","narration.py"): assert (folder/name).is_file()
+              for f in folder.glob("*.py"): ast.parse(f.read_text(),filename=str(f))
+              spec=ast.parse((folder/"narration.py").read_text())
+              values={t.id:n.value.value for n in spec.body if isinstance(n,ast.Assign) and isinstance(n.value,ast.Constant) for t in n.targets if isinstance(t,ast.Name)}
+              assert values.get("FORMAT")=="landscape"
+              assert "class Chapter(ExplainerScene)" in (folder/"scenes.py").read_text()
+              meta=json.loads((folder/"metadata.json").read_text())
+              assert meta["title"] and meta["description"] and meta["tags"] and meta["thumbnail"]["headline"]
+              assert meta["thumbnail"]["motif"] in ("audio","boosting","forest","geometry","space","network","puzzle","wave","chart","atom")
+              assert isinstance(meta["thumbnail"].get("artwork"),list) and meta["thumbnail"]["artwork"],"Unique thumbnail artwork required"
+              topics.append(topic)
+          assert topics == ["implicit_surfaces_masterclass"], "Only the authorized private pilot is allowed"
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("topics="+json.dumps(topics)+"\n")
+          PY
+  render:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        topic: ${{ fromJSON(needs.plan.outputs.topics) }}
+    uses: ./.github/workflows/render-explainer.yml
+    with:
+      topic: ${{ matrix.topic }}
+      quality: h
+      narration: kokoro
+      voice: am_michael
+  mix:
+    needs: [plan,render]
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        topic: ${{ fromJSON(needs.plan.outputs.topics) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: explainer-${{ matrix.topic }}-h-kokoro
+          path: rendered
+      - uses: actions/checkout@v4
+        with:
+          repository: Mining-Geologist/VisualCuriosity-Assets
+          token: ${{ secrets.MUSIC_ASSETS_TOKEN }}
+          path: private-audio
+          persist-credentials: false
+      - name: Install media tools
+        run: |
+          if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Mix approved background music
+        env:
+          TOPIC: ${{ matrix.topic }}
+        run: |
+          python - <<'PY'
+          import os,subprocess,shutil,json
+          from pathlib import Path
+          video,=Path("rendered").rglob("*.mp4")
+          out=Path("mixed")/video.name
+          # Select from all five owner-supplied YouTube Audio Library tracks.
+          # Stable topic-based selection makes retries reproducible.
+          subprocess.run(["python","tools/mix_longform_music.py","--input",str(video),"--output",str(out),
+            "--assets","private-audio","--catalog","references/music_catalog.json",
+            "--topic",os.environ["TOPIC"],"--track","auto"],check=True)
+          for name in (video.with_suffix(".srt").name,"thumbnail.jpg","metadata.json"):
+              found,=Path("rendered").rglob(name)
+              shutil.copyfile(found,out.parent/name)
+          meta=out.parent/"metadata.json"
+          data=json.loads(meta.read_text())
+          report=json.loads(out.with_suffix(".music.json").read_text())
+          data["description"]+="\n\n"+report["attribution"]
+          meta.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
+          PY
+      - name: Compose original landscape thumbnail from rendered surface
+        run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          from PIL import Image,ImageDraw,ImageFont
+          video,=Path("mixed").rglob("*.mp4")
+          frame=Path("mixed/thumbnail-frame.png")
+          subprocess.run(["ffmpeg","-v","error","-y","-sseof","-3","-i",str(video),"-frames:v","1",str(frame)],check=True)
+          source=Image.open(frame).convert("RGB")
+          w,h=source.size
+          crop=source.crop((int(w*.50),int(h*.12),int(w*.99),int(h*.88)))
+          crop.thumbnail((650,630),Image.Resampling.LANCZOS)
+          im=Image.new("RGB",(1280,720),"#0e1117")
+          im.paste(crop,(620+(650-crop.width)//2,45+(630-crop.height)//2))
+          d=ImageDraw.Draw(im)
+          def font(n,bold=True):
+              p=Path("/usr/share/fonts/truetype/liberation2")/("LiberationSans-Bold.ttf" if bold else "LiberationSans-Regular.ttf")
+              if not p.exists():p=Path("/usr/share/fonts/truetype/liberation")/p.name
+              return ImageFont.truetype(str(p),n)
+          def text(x,y,s,n,col,bold=True,maxw=565):
+              f=font(n,bold)
+              while d.textlength(s,font=f)>maxw and n>20:
+                  n-=2;f=font(n,bold)
+              d.text((x,y),s,font=f,fill=col)
+          d.rectangle((0,0,605,720),fill="#0e1117")
+          d.rounded_rectangle((40,42,570,99),radius=12,outline="#4bd4c2",width=2)
+          text(63,54,"VISUAL CURIOSITY",31,"#4bd4c2")
+          text(40,158,"FROM POINTS",79,"#f0f4f8")
+          text(40,254,"TO SURFACES",77,"#f7cf66")
+          d.line((43,367,558,367),fill="#314653",width=3)
+          text(43,396,"RBF interpolation",42,"#e7edf2",False)
+          text(43,456,"+ Marching Cubes",42,"#e7edf2",False)
+          for x,y,c in [(72,595,"#58a8ed"),(137,552,"#f7cf66"),(198,614,"#58a8ed"),(253,561,"#f7cf66")]:
+              d.ellipse((x-10,y-10,x+10,y+10),fill=c)
+          d.line((286,586,480,586),fill="#4bd4c2",width=6)
+          d.polygon([(480,586),(457,572),(457,600)],fill="#4bd4c2")
+          im.save("mixed/thumbnail.jpg","JPEG",quality=94,optimize=True)
+          frame.unlink()
+          assert Image.open("mixed/thumbnail.jpg").size==(1280,720)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-ready-${{ matrix.topic }}
+          path: mixed/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+  publish:
+    needs: [plan,mix]
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        topic: ${{ fromJSON(needs.plan.outputs.topics) }}
+    concurrency:
+      group: visual-curiosity-publish-${{ matrix.topic }}
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      # Never check out or execute generated animation code here.
+      - name: Retrieve newly rendered video and metadata
+        uses: actions/download-artifact@v4
+        with:
+          name: private-ready-${{ matrix.topic }}
+          path: rendered
+      - name: Install media validation tools
+        run: |
+          if ! command -v ffprobe >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffprobe -version | head -n 1
+      - name: Validate media
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          files = list(Path("rendered").rglob("*.mp4"))
+          assert len(files) == 1, "Expected one MP4"
+          video = files[0]
+          info = json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(video)]))
+          v = next(s for s in info["streams"] if s["codec_type"]=="video")
+          assert (v["width"],v["height"]) == (1920,1080), "Expected native landscape"
+          assert 180 < float(info["format"]["duration"]) <= 1500, "Invalid long-form duration"
+          assert any(s["codec_type"]=="audio" for s in info["streams"]), "Missing narration"
+          assert video.with_suffix(".srt").is_file(), "Missing SRT"
+          print("Validated landscape video; seconds:", info["format"]["duration"])
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install publisher dependencies
+        run: python -m pip install 'google-api-python-client==2.202.0' 'google-auth==2.63.2'
+      - name: Upload private video and thumbnail
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          TOPIC: ${{ matrix.topic }}
+        run: |
+          python - <<'PY'
+          import json, os, time
+          from pathlib import Path
+          from google.oauth2.credentials import Credentials
+          from google.auth.transport.requests import Request
+          from googleapiclient.discovery import build
+          from googleapiclient.http import MediaFileUpload
+          from googleapiclient.errors import HttpError
+          from google.auth.exceptions import RefreshError
+
+          def main():
+              raw = os.environ.pop("YOUTUBE_TOKEN_JSON", "")
+              if not raw:
+                  raise SystemExit("Missing YOUTUBE_TOKEN_JSON secret.")
+              try:
+                  data = json.loads(raw)
+                  expected = data["channel_id"]
+                  data["token_uri"] = "https://oauth2.googleapis.com/token"
+                  creds = Credentials.from_authorized_user_info(data)
+              except (ValueError, KeyError, TypeError):
+                  raise SystemExit("Invalid token JSON or missing channel_id.") from None
+              if not creds.refresh_token:
+                  raise SystemExit("No refresh token.")
+              creds.refresh(Request())
+              yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+              channels = yt.channels().list(part="snippet,contentDetails",mine=True).execute().get("items",[])
+              if len(channels) != 1:
+                  raise SystemExit("Cannot identify exactly one authorized channel.")
+              channel = channels[0]
+              if channel["id"] != expected or channel["snippet"].get("customUrl","").lower().lstrip("@") != "thevisualcuriosity":
+                  raise SystemExit("Wrong channel; refusing upload.")
+              print("Verified destination: Visual Curiosity")
+              marker = "Visual Curiosity production ID: "+os.environ["TOPIC"]
+              meta = json.loads(next(Path("rendered").rglob("metadata.json")).read_text())
+              assert isinstance(meta["title"],str) and 0 < len(meta["title"]) <= 100
+              assert isinstance(meta["description"],str) and len(meta["description"])+len(marker)+2 <= 5000
+              assert isinstance(meta["tags"],list) and all(isinstance(x,str) for x in meta["tags"]) and sum(len(x)+3 for x in meta["tags"]) <= 500
+              assert meta["categoryId"] == "27" and meta["defaultLanguage"] == "en"
+              thumb = next(Path("rendered").rglob("thumbnail.jpg"))
+              assert 0 < thumb.stat().st_size < 2*1024*1024
+
+              def set_thumbnail(video_id):
+                  print("Private video:", "https://youtu.be/"+video_id, flush=True)
+                  for _ in range(180):
+                      info = yt.videos().list(part="processingDetails,status",id=video_id).execute()["items"][0]
+                      if info["status"]["privacyStatus"] != "private":
+                          raise SystemExit("Unexpected visibility; inspect Studio.")
+                      state = info.get("processingDetails",{}).get("processingStatus")
+                      if state == "succeeded": break
+                      if state in ("failed","terminated"):
+                          raise SystemExit("YouTube processing failed.")
+                      time.sleep(10)
+                  else:
+                      raise SystemExit("Processing pending; rerun to set thumbnail without duplicating the video.")
+                  yt.thumbnails().set(videoId=video_id,media_body=MediaFileUpload(str(thumb),mimetype="image/jpeg")).execute()
+                  print("Custom thumbnail accepted by YouTube.")
+                  return video_id
+              playlist = channel["contentDetails"]["relatedPlaylists"]["uploads"]
+              page = None
+              while True:
+                  args = dict(part="contentDetails",playlistId=playlist,maxResults=50)
+                  if page: args["pageToken"] = page
+                  result = yt.playlistItems().list(**args).execute()
+                  ids = [x["contentDetails"]["videoId"] for x in result.get("items",[])]
+                  if ids:
+                      videos = yt.videos().list(part="snippet,status",id=",".join(ids)).execute().get("items",[])
+                      for existing in videos:
+                          if marker in existing["snippet"].get("description",""):
+                              if existing["status"]["privacyStatus"] != "private":
+                                  raise SystemExit("Existing upload is not private; refusing to modify.")
+                              print("Already uploaded; retrying thumbnail only.")
+                              return set_thumbnail(existing["id"])
+                  page = result.get("nextPageToken")
+                  if not page: break
+              video = next(Path("rendered").rglob("*.mp4"))
+              body = {
+                  "snippet": {
+                      "title": meta["title"],
+                      "description": meta["description"]+"\n\n"+marker,
+                      "categoryId": meta["categoryId"],
+                      "defaultLanguage": meta["defaultLanguage"],
+                      "tags": meta["tags"]
+                  },
+                  "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}
+              }
+              req = yt.videos().insert(part="snippet,status",body=body,
+                  media_body=MediaFileUpload(str(video),mimetype="video/mp4",chunksize=4*1024*1024,resumable=True))
+              response = None
+              while response is None:
+                  progress, response = req.next_chunk(num_retries=3)
+                  if progress: print("Upload progress:", round(progress.progress()*100), "%")
+              if response["status"]["privacyStatus"] != "private":
+                  raise SystemExit("Unexpected privacy status; inspect YouTube Studio.")
+              return set_thumbnail(response["id"])
+
+          try:
+              video_id = main()
+          except RefreshError:
+              raise SystemExit("Google authorization refresh failed. Check the current OAuth grant and stored token.") from None
+          except HttpError as e:
+              try:
+                  import re
+                  error=json.loads(e.content)["error"]
+                  reasons=[str(x.get("reason","")) for x in error.get("errors",[])]
+                  safe=", ".join(x for x in reasons if re.fullmatch(r"[A-Za-z0-9_]{1,100}",x))
+              except Exception:
+                  safe="unavailable"
+              raise SystemExit("YouTube API HTTP "+str(e.resp.status)+"; reason: "+(safe or "unavailable")) from None
+          print("Private video:", "https://youtu.be/"+video_id)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("## Private production\n\nVideo: https://youtu.be/"+video_id+"\n\nCustom thumbnail accepted; review appearance in Studio. Captions remain in the render artifact.\n")
+          PY
