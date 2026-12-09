@@ -1,0 +1,350 @@
+{
+  "title": "Marching Cubes: How Numbers Become 3D Surfaces #Shorts",
+  "description": "How does a computer turn a grid of numbers into a 3D mesh? See marching cubes step by step: sign configurations, edge interpolation, triangles, a cell-by-cell scan and a rotating torus reconstructed at two resolutions. The original demonstration uses an independently implemented face-connectivity case generator for unambiguous cube configurations; it is not a general topology-guaranteed MC33 implementation. Actual meshes contain 720 and 2,944 triangles at 12 and 24 cells per axis. Both are checked for closed edges and Euler characteristic zero. Original reference: Lorensen and Cline (1987), https://doi.org/10.1145/37402.37422 .\n\n#MarchingCubes #Isosurface #3DGraphics #Math #Shorts",
+  "tags": [
+    "marching cubes",
+    "marching cubes explained",
+    "isosurface",
+    "3D graphics",
+    "scalar field",
+    "mesh generation",
+    "surface reconstruction",
+    "visual math",
+    "computer graphics",
+    "visual curiosity"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "thumbnail": {
+    "headline": [
+      "MARCHING",
+      "CUBES"
+    ],
+    "subtitle": "Numbers become surfaces",
+    "motif": "geometry",
+    "artwork": [
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.18,
+            0.42
+          ],
+          [
+            0.56,
+            0.56
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.56,
+            0.56
+          ],
+          [
+            0.84,
+            0.38
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.84,
+            0.38
+          ],
+          [
+            0.46,
+            0.24
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.46,
+            0.24
+          ],
+          [
+            0.18,
+            0.42
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.18,
+            0.66
+          ],
+          [
+            0.56,
+            0.8
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.56,
+            0.8
+          ],
+          [
+            0.84,
+            0.62
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.84,
+            0.62
+          ],
+          [
+            0.46,
+            0.48
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.46,
+            0.48
+          ],
+          [
+            0.18,
+            0.66
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.18,
+            0.42
+          ],
+          [
+            0.18,
+            0.66
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.56,
+            0.56
+          ],
+          [
+            0.56,
+            0.8
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.84,
+            0.38
+          ],
+          [
+            0.84,
+            0.62
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "muted",
+        "points": [
+          [
+            0.46,
+            0.24
+          ],
+          [
+            0.46,
+            0.48
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.18,
+          0.42
+        ],
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.56,
+          0.56
+        ],
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.84,
+          0.38
+        ],
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.46,
+          0.24
+        ],
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.18,
+          0.66
+        ],
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.56,
+          0.8
+        ],
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.84,
+          0.62
+        ],
+        "radius": 15
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.46,
+          0.48
+        ],
+        "radius": 15
+      },
+      {
+        "type": "line",
+        "color": "white",
+        "points": [
+          [
+            0.465,
+            0.525
+          ],
+          [
+            0.63,
+            0.515
+          ],
+          [
+            0.56,
+            0.6200000000000001
+          ],
+          [
+            0.465,
+            0.525
+          ]
+        ],
+        "width": 10
+      },
+      {
+        "type": "dot",
+        "color": "white",
+        "at": [
+          0.465,
+          0.525
+        ],
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "color": "white",
+        "at": [
+          0.63,
+          0.515
+        ],
+        "radius": 10
+      },
+      {
+        "type": "dot",
+        "color": "white",
+        "at": [
+          0.56,
+          0.6200000000000001
+        ],
+        "radius": 10
+      },
+      {
+        "type": "text",
+        "color": "gold",
+        "at": [
+          0.5,
+          0.13
+        ],
+        "text": "8 CORNERS",
+        "size": 39
+      },
+      {
+        "type": "text",
+        "color": "white",
+        "at": [
+          0.5,
+          0.92
+        ],
+        "text": "ONE SURFACE",
+        "size": 35
+      }
+    ]
+  }
+}
