@@ -1,0 +1,9 @@
+{
+  "topic": "mining_geologist_pipeline",
+  "kernel": "spheroidal",
+  "order": 3,
+  "format": "3840x2160",
+  "fps": 60,
+  "visibility": "download-only",
+  "audio": "none"
+}

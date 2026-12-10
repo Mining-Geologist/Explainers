@@ -111,19 +111,19 @@ GRID=np.stack(np.meshgrid(*AXES,indexing="ij"),-1)
 # Spheroidal covariance, order 3. The practical range is scaled so that
 # covariance at r=R matches the order-9 reference (~0.037).
 # See Seequent, "The spheroidal family of variograms explained" (2019).
-ORDER=3
-XSTAR=1/np.sqrt(ORDER+1)
-MSTAR=(1+XSTAR**2)**(-ORDER/2)
-SLOPE=-ORDER*XSTAR*(1+XSTAR**2)**(-ORDER/2-1)
+SPH_ORDER=3
+XSTAR=1/np.sqrt(SPH_ORDER+1)
+MSTAR=(1+XSTAR**2)**(-SPH_ORDER/2)
+SLOPE=-SPH_ORDER*XSTAR*(1+XSTAR**2)**(-SPH_ORDER/2-1)
 C0=MSTAR-SLOPE*XSTAR
 LAMBDA=-SLOPE/C0
 C9=(1+1/10)**(-9/2)*(1+9/11)
 REFERENCE=(2**(-9/2))/C9
-KAPPA=np.sqrt((C0*REFERENCE)**(-2/ORDER)-1)
+KAPPA=np.sqrt((C0*REFERENCE)**(-2/SPH_ORDER)-1)
 assert abs(KAPPA-2.6798340586)<1e-8
 def spheroidal(r,R):
     x=KAPPA*np.asarray(r)/R
-    return np.where(x<=XSTAR,1-LAMBDA*x,(1+x*x)**(-ORDER/2)/C0)
+    return np.where(x<=XSTAR,1-LAMBDA*x,(1+x*x)**(-SPH_ORDER/2)/C0)
 def kernel(a,b,ell):
     return spheroidal(cdist(np.atleast_2d(a),np.atleast_2d(b)),ell)
 assert abs(spheroidal(0.,1.)-1)<1e-12
@@ -156,8 +156,8 @@ NORMALS=np.array(MESH.face_normals)
 # Each triangle lies in its originating grid cell; centroid gives its traversal index.
 CELL=np.clip(np.floor((TRI.mean(1)-LOW)/SPACING).astype(int),0,NGRID-1)
 CELL_ID=np.ravel_multi_index(CELL.T,tuple(NGRID))
-ORDER=np.argsort(CELL_ID,kind="stable")
-TRI=TRI[ORDER];NORMALS=NORMALS[ORDER];CELL_ID=CELL_ID[ORDER]
+MESH_ORDER=np.argsort(CELL_ID,kind="stable")
+TRI=TRI[MESH_ORDER];NORMALS=NORMALS[MESH_ORDER];CELL_ID=CELL_ID[MESH_ORDER]
 NCELLS=int(np.prod(NGRID));COUNTS=np.bincount(CELL_ID,minlength=NCELLS)
 PREFIX=np.r_[0,np.cumsum(COUNTS)]
 ACTIVE=np.flatnonzero(COUNTS);FIRST=int(ACTIVE[0])
@@ -266,8 +266,8 @@ def export(out):
     write("variogram.csv",["LagMean_m","Pairs","Gamma_gpt2","Model"],zip(LAG,PAIR_COUNT,EXP,gamma(LAG,VP)))
     write("block_model.csv",["X","Y","Z","DX","DY","DZ","Au_gpt","KrigingVariance"],[(*q,BS,BS,BS,g,v) for q,g,v in zip(BC,BGR,BVAR)])
     MESH.export(out/"intrusion.obj")
-    np.savez_compressed(out/"field.npz",field=F,origin=LOW,spacing=SPACING,weights=W,sites=P,scale=L,smoothing=SMOOTH,kernel="spheroidal",order=ORDER)
-    summary=dict(holes=len(HOLES),survey_rows=len(SURVEYS),geology_rows=len(GEO),assay_rows=len(ASSAYS),contact_count=len(CONTACT),constraints=len(P),kernel="spheroidal",spheroidal_order=ORDER,practical_range_m=L,regularization=SMOOTH,max_fit_residual=RES,mesh_triangles=len(TRI),mesh_watertight=bool(MESH.is_watertight),mesh_volume_m3=float(MESH.volume),composites=len(COMP),full_length_composites=int(GOOD.sum()),composite_length_m=5.,residuals_excluded=int((~GOOD).sum()),variogram_nugget=float(VP[0]),variogram_partial_sill=float(VP[1]),variogram_range_m=float(VP[2]),blocks=len(BC),block_size_m=BS,block_support_nodes=8,mean_estimated_grade=float(BGR.mean()),negative_estimates=int((BGR<0).sum()),synthetic=True,block_selection="centroid inside; full parent block support; no subblocking")
+    np.savez_compressed(out/"field.npz",field=F,origin=LOW,spacing=SPACING,weights=W,sites=P,scale=L,smoothing=SMOOTH,kernel="spheroidal",order=SPH_ORDER)
+    summary=dict(holes=len(HOLES),survey_rows=len(SURVEYS),geology_rows=len(GEO),assay_rows=len(ASSAYS),contact_count=len(CONTACT),constraints=len(P),kernel="spheroidal",spheroidal_order=SPH_ORDER,practical_range_m=L,regularization=SMOOTH,max_fit_residual=RES,mesh_triangles=len(TRI),mesh_watertight=bool(MESH.is_watertight),mesh_volume_m3=float(MESH.volume),composites=len(COMP),full_length_composites=int(GOOD.sum()),composite_length_m=5.,residuals_excluded=int((~GOOD).sum()),variogram_nugget=float(VP[0]),variogram_partial_sill=float(VP[1]),variogram_range_m=float(VP[2]),blocks=len(BC),block_size_m=BS,block_support_nodes=8,mean_estimated_grade=float(BGR.mean()),negative_estimates=int((BGR<0).sum()),synthetic=True,block_selection="centroid inside; full parent block support; no subblocking")
     (out/"model_summary.json").write_text(json.dumps(summary,indent=2))
     print(json.dumps(summary,indent=2),flush=True)
 if __name__=="__main__":

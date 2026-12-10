@@ -1,0 +1,115 @@
+name: Mining Geologist 4K download-only film
+on:
+  push:
+    branches: [main]
+    paths: ['automation/mining_geologist_film.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mining-geologist-film
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '2'
+  OMP_NUM_THREADS: '2'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libspatialindex-dev fonts-liberation2 ffmpeg
+          python -m pip install -r videos/mining_geologist_pipeline/requirements.txt
+      - name: Verify model and export numerical outputs
+        run: python videos/mining_geologist_pipeline/model.py output/data
+      - name: Test representative chapter frames
+        run: |
+          for ch in $(seq 1 12); do
+            python videos/mining_geologist_pipeline/render.py --chapter "$ch" --out "output/previews/ch-$ch.mp4" --preview --stills
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geological-model-data-and-previews
+          path: output/
+          if-no-files-found: error
+          retention-days: 30
+  render:
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        chapter: [1,2,3,4,5,6,7,8,9,10,11,12]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libspatialindex-dev fonts-liberation2 ffmpeg
+          python -m pip install -r videos/mining_geologist_pipeline/requirements.txt
+      - name: Render native 4K60 chapter
+        env:
+          CHAPTER: ${{ matrix.chapter }}
+        run: |
+          mkdir -p output
+          printf -v num '%02d' "$CHAPTER"
+          python videos/mining_geologist_pipeline/render.py --chapter "$CHAPTER" --out "output/chapter-$num.mp4"
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of json "output/chapter-$num.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geological-chapter-${{ matrix.chapter }}
+          path: output/*.mp4
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: [validate,render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: geological-chapter-*
+          merge-multiple: true
+          path: chapters
+      - name: Assemble download-only film
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          test "$(find chapters -name 'chapter-*.mp4' | wc -l)" -eq 12
+          mkdir -p output
+          for file in chapters/chapter-*.mp4; do printf "file '%s/%s'\n" "$PWD" "$file"; done > concat.txt
+          ffmpeg -v error -y -f concat -safe 0 -i concat.txt -c copy -movflags +faststart output/Mining_Geologist_Drillholes_to_Block_Model_4K60.mp4
+          ffprobe -v error -show_streams -show_format -of json output/*.mp4 > output/video-info.json
+          python - <<'PY'
+          import json
+          d=json.load(open("output/video-info.json"))
+          s=d["streams"]
+          v=next(x for x in s if x["codec_type"]=="video")
+          assert (v["width"],v["height"])==(3840,2160)
+          assert v["r_frame_rate"]=="60/1"
+          assert not any(x["codec_type"]=="audio" for x in s)
+          assert abs(float(d["format"]["duration"])-sum([24,50,30,28,58,52,30,44,32,50,62,34]))<1
+          print("Verified 4K60 silent film:",d["format"]["duration"],"seconds")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mining-Geologist-4K60-download
+          path: output/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
