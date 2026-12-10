@@ -168,6 +168,11 @@ RUNS=[];CLIPPED=[];COMP=[]
 for i,h in enumerate(HOLES):
     a=h.trace[:-1];seg=h.trace[1:]-a;length=np.linalg.norm(seg,axis=1);u=seg/length[:,None]
     loc,ray,_=MESH.ray.intersects_location(a,u,multiple_hits=True)
+    # Trimesh can return shape (0,) instead of (0,3) for no hits.
+    # Keep empty results valid and still classify the interval midpoint.
+    loc=np.asarray(loc,dtype=float).reshape(-1,3)
+    ray=np.asarray(ray,dtype=np.intp).reshape(-1)
+    assert len(loc)==len(ray)
     dist=np.sum((loc-a[ray])*u[ray],axis=1)
     keep=(dist>=-1e-7)&(dist<=length[ray]+1e-7)
     depths=ray[keep]+dist[keep]/length[ray[keep]]
@@ -175,6 +180,7 @@ for i,h in enumerate(HOLES):
     mids=(bounds[:-1]+bounds[1:])/2
     inside=MESH.contains(h.at(mids))
     runs=[(float(l),float(r)) for l,r,ok in zip(bounds[:-1],bounds[1:],inside) if ok and r-l>1e-5]
+    print(f'{h.name}: {len(depths)} segment intersections; {len(runs)} inside runs',flush=True)
     records=[(a,b,g) for j,a,b,g in ASSAYS if j==i]
     for lo,hi in runs:
         RUNS.append((i,lo,hi))

@@ -5,5 +5,7 @@
   "format": "3840x2160",
   "fps": 60,
   "visibility": "download-only",
-  "audio": "none"
+  "audio": "none",
+  "revision": 2,
+  "reason": "Handle empty mesh ray intersections without changing RBF or model settings"
 }
