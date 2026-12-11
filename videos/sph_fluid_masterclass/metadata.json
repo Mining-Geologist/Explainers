@@ -1,0 +1,594 @@
+{
+  "title": "How Fluid Simulations Work | Smoothed Particle Hydrodynamics Explained Visually",
+  "description": "A visual SPH masterclass: continuum equations, normalized Wendland C2 kernels, actual density sums, symmetric pressure gradients, dissipative viscosity, gravity, semi-implicit Euler and boundary handling. Real numerical experiments: 1,200 particles in 2D, three viscosity values, two numerical sound speeds, consistent color scales and computed energy/compression curves. Finale: genuine 3D simulation of 3,078 particles with rotating camera and speed/density/pressure coloring. Educational model with approximate walls and clipped linear EOS; no surface tension or turbulence closure. Not validated engineering CFD.\n\nReferences: J. J. Monaghan (2005), Smoothed particle hydrodynamics, https://doi.org/10.1088/0034-4885/68/8/R01\nSmoothed particle hydrodynamics for free-surface and multiphase flows: a review, https://doi.org/10.1088/1361-6633/ada80f\n\n#SPH #FluidDynamics #Physics #NumericalMethods #Simulation",
+  "tags": [
+    "smoothed particle hydrodynamics",
+    "SPH",
+    "fluid simulation",
+    "fluid dynamics",
+    "Navier Stokes",
+    "numerical methods",
+    "Wendland kernel",
+    "viscosity",
+    "pressure gradient",
+    "dam break",
+    "CFD",
+    "scientific visualization",
+    "particle simulation"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "thumbnail": {
+    "headline": [
+      "WATER FROM",
+      "PARTICLES"
+    ],
+    "subtitle": "SPH explained visually",
+    "motif": "wave",
+    "artwork": [
+      {
+        "type": "line",
+        "color": "white",
+        "points": [
+          [
+            0.08,
+            0.25
+          ],
+          [
+            0.08,
+            0.86
+          ],
+          [
+            0.91,
+            0.86
+          ],
+          [
+            0.91,
+            0.25
+          ]
+        ],
+        "width": 9
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.11,
+          0.8190000000000001
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.1543286058026949,
+          0.8167851202890898
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.20964783111288504,
+          0.8112306349638706
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.27120230272125695,
+          0.8050704366579816
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.325303562005821,
+          0.8013365472031779
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.3689411859992178,
+          0.8018667701541765
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.4140957470072571,
+          0.8064001321651049
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.47057453864403076,
+          0.8127053328936927
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.5319609052838348,
+          0.8176789809695033
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.584807228196273,
+          0.818873069234243
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.6279010011703686,
+          0.8156998728277768
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.674001958613131,
+          0.8097212247144191
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.7315615150311823,
+          0.803879788539714
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.7926146294359208,
+          0.8010506928516462
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.8441911254524631,
+          0.8026264057923769
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.11112896006447893,
+          0.7562546784710757
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.16991486597298705,
+          0.7517998276430379
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.21736133629461313,
+          0.7513810646770895
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.2599921020258266,
+          0.7552045028169995
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.31123023676659867,
+          0.7613882630489882
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.372167246306463,
+          0.766888726467508
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.42999929488085814,
+          0.7689985897778292
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.47637094862967505,
+          0.766679387771324
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.5193458020589712,
+          0.7610726212190394
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.5718539627094106,
+          0.7549379153388565
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.6331674012014546,
+          0.751294744705535
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.6899429811846762,
+          0.7519362614788814
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.7353388456024225,
+          0.7565467139954524
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.7788165785544856,
+          0.7628568583136773
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.8325858243449015,
+          0.7677608698505891
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.5332143067811905,
+          0.7014282831762637
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.583361833406747,
+          0.7053400718018945
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.6258275919833047,
+          0.7115454560764771
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.6742710578399328,
+          0.7169901738381947
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.7337875907678083,
+          0.7189943595532562
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.7936084372260349,
+          0.7165715620489534
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.8425288610951854,
+          0.7109142713332697
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.573529687609187,
+          0.6689405134175005
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.6350939040571131,
+          0.6674189819799681
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.6893602083055743,
+          0.6622458610617601
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.7330817214897345,
+          0.6559673374548375
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.7781188299162539,
+          0.6516736721706323
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.83444709865034,
+          0.6514781879032391
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.6240865544268063,
+          0.6022797721607952
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.6751558401681974,
+          0.6011406102094538
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.7360305869020963,
+          0.604361999968807
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.7939961612686458,
+          0.6103583879235384
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.8405058302594647,
+          0.616178378958163
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.6366146294359208,
+          0.5590065148054486
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.6881911254524631,
+          0.5651277530083879
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.7308977469167245,
+          0.5687251343000299
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.7780488907686129,
+          0.5680280438280935
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.8365913950404112,
+          0.5633795863799032
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.6765858243449014,
+          0.514591593404475
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.7381118276479003,
+          0.5083761259563803
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.7937469156888014,
+          0.5029599219910159
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.6865288610951854,
+          0.45105069285164623
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "blue",
+        "at": [
+          0.7289608960458044,
+          0.4526264057923769
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.7786123324239674,
+          0.45783136855687423
+        ],
+        "radius": 7
+      },
+      {
+        "type": "dot",
+        "color": "gold",
+        "at": [
+          0.7398655225605864,
+          0.4177608698505892
+        ],
+        "radius": 7
+      }
+    ]
+  }
+}
