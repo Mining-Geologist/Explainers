@@ -1,0 +1,932 @@
+{
+  "title": "Finite Element Method: How Computers Predict Bending #Shorts",
+  "description": "A real finite element simulation of a 4 m elastic cantilever beam. 175 nodes, 288 constant-strain triangles, 350 displacement DOFs, plane stress, E = 70 GPa, Poisson ratio 0.33, thickness 0.10 m, 15 kN distributed end load. The computed mean tip displacement is 0.986 mm; the display magnifies displacement 500×. The local strain illustration uses further visual exaggeration and removes rigid translation. Colors show elementwise von Mises stress. Numerical equilibrium, energy and matrix symmetry verified. Educational linear-elastic example, not a design or fracture analysis.\nReference: K. J. Bathe, Finite Element Procedures (2nd ed., 2014); standard linear triangular plane-stress formulation.\n\n#FiniteElementMethod #Engineering #Math #Physics #Shorts",
+  "tags": [
+    "finite element method",
+    "FEM",
+    "finite element analysis",
+    "structural mechanics",
+    "elasticity",
+    "stiffness matrix",
+    "engineering simulation",
+    "stress analysis",
+    "numerical methods",
+    "visual mathematics"
+  ],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "thumbnail": {
+    "headline": [
+      "HOW COMPUTERS",
+      "PREDICT BENDING"
+    ],
+    "subtitle": "Finite element method",
+    "motif": "geometry",
+    "artwork": [
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.265,
+            0.08
+          ],
+          [
+            0.41500000000000004,
+            0.08
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.265,
+            0.08
+          ],
+          [
+            0.26637755102040817,
+            0.135
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.41500000000000004,
+            0.08
+          ],
+          [
+            0.4163775510204082,
+            0.135
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.265,
+            0.08
+          ],
+          [
+            0.4163775510204082,
+            0.135
+          ]
+        ],
+        "width": 4
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.26637755102040817,
+            0.135
+          ],
+          [
+            0.4163775510204082,
+            0.135
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.26637755102040817,
+            0.135
+          ],
+          [
+            0.2705102040816327,
+            0.19
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.4163775510204082,
+            0.135
+          ],
+          [
+            0.4205102040816327,
+            0.19
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.26637755102040817,
+            0.135
+          ],
+          [
+            0.4205102040816327,
+            0.19
+          ]
+        ],
+        "width": 4
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.2705102040816327,
+            0.19
+          ],
+          [
+            0.4205102040816327,
+            0.19
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.2705102040816327,
+            0.19
+          ],
+          [
+            0.2773979591836735,
+            0.245
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.4205102040816327,
+            0.19
+          ],
+          [
+            0.4273979591836735,
+            0.245
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.2705102040816327,
+            0.19
+          ],
+          [
+            0.4273979591836735,
+            0.245
+          ]
+        ],
+        "width": 4
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.2773979591836735,
+            0.245
+          ],
+          [
+            0.4273979591836735,
+            0.245
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.2773979591836735,
+            0.245
+          ],
+          [
+            0.2870408163265306,
+            0.3
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.4273979591836735,
+            0.245
+          ],
+          [
+            0.43704081632653063,
+            0.3
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.2773979591836735,
+            0.245
+          ],
+          [
+            0.43704081632653063,
+            0.3
+          ]
+        ],
+        "width": 4
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.2870408163265306,
+            0.3
+          ],
+          [
+            0.43704081632653063,
+            0.3
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.2870408163265306,
+            0.3
+          ],
+          [
+            0.2994387755102041,
+            0.35500000000000004
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.43704081632653063,
+            0.3
+          ],
+          [
+            0.4494387755102041,
+            0.35500000000000004
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.2870408163265306,
+            0.3
+          ],
+          [
+            0.4494387755102041,
+            0.35500000000000004
+          ]
+        ],
+        "width": 4
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.2994387755102041,
+            0.35500000000000004
+          ],
+          [
+            0.4494387755102041,
+            0.35500000000000004
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.2994387755102041,
+            0.35500000000000004
+          ],
+          [
+            0.3145918367346939,
+            0.41000000000000003
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.4494387755102041,
+            0.35500000000000004
+          ],
+          [
+            0.4645918367346939,
+            0.41000000000000003
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.2994387755102041,
+            0.35500000000000004
+          ],
+          [
+            0.4645918367346939,
+            0.41000000000000003
+          ]
+        ],
+        "width": 4
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.3145918367346939,
+            0.41000000000000003
+          ],
+          [
+            0.4645918367346939,
+            0.41000000000000003
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.3145918367346939,
+            0.41000000000000003
+          ],
+          [
+            0.3325,
+            0.465
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.4645918367346939,
+            0.41000000000000003
+          ],
+          [
+            0.48250000000000004,
+            0.465
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.3145918367346939,
+            0.41000000000000003
+          ],
+          [
+            0.48250000000000004,
+            0.465
+          ]
+        ],
+        "width": 4
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.3325,
+            0.465
+          ],
+          [
+            0.48250000000000004,
+            0.465
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.3325,
+            0.465
+          ],
+          [
+            0.35316326530612246,
+            0.52
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.48250000000000004,
+            0.465
+          ],
+          [
+            0.5031632653061224,
+            0.52
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.3325,
+            0.465
+          ],
+          [
+            0.5031632653061224,
+            0.52
+          ]
+        ],
+        "width": 4
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.35316326530612246,
+            0.52
+          ],
+          [
+            0.5031632653061224,
+            0.52
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.35316326530612246,
+            0.52
+          ],
+          [
+            0.37658163265306127,
+            0.5750000000000001
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.5031632653061224,
+            0.52
+          ],
+          [
+            0.5265816326530612,
+            0.5750000000000001
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.35316326530612246,
+            0.52
+          ],
+          [
+            0.5265816326530612,
+            0.5750000000000001
+          ]
+        ],
+        "width": 4
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.37658163265306127,
+            0.5750000000000001
+          ],
+          [
+            0.5265816326530612,
+            0.5750000000000001
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.37658163265306127,
+            0.5750000000000001
+          ],
+          [
+            0.4027551020408164,
+            0.63
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.5265816326530612,
+            0.5750000000000001
+          ],
+          [
+            0.5527551020408163,
+            0.63
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.37658163265306127,
+            0.5750000000000001
+          ],
+          [
+            0.5527551020408163,
+            0.63
+          ]
+        ],
+        "width": 4
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.4027551020408164,
+            0.63
+          ],
+          [
+            0.5527551020408163,
+            0.63
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.4027551020408164,
+            0.63
+          ],
+          [
+            0.4316836734693878,
+            0.6849999999999999
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.5527551020408163,
+            0.63
+          ],
+          [
+            0.5816836734693878,
+            0.6849999999999999
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.4027551020408164,
+            0.63
+          ],
+          [
+            0.5816836734693878,
+            0.6849999999999999
+          ]
+        ],
+        "width": 4
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.4316836734693878,
+            0.6849999999999999
+          ],
+          [
+            0.5816836734693878,
+            0.6849999999999999
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.4316836734693878,
+            0.6849999999999999
+          ],
+          [
+            0.4633673469387755,
+            0.74
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.5816836734693878,
+            0.6849999999999999
+          ],
+          [
+            0.6133673469387755,
+            0.74
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.4316836734693878,
+            0.6849999999999999
+          ],
+          [
+            0.6133673469387755,
+            0.74
+          ]
+        ],
+        "width": 4
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.4633673469387755,
+            0.74
+          ],
+          [
+            0.6133673469387755,
+            0.74
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.4633673469387755,
+            0.74
+          ],
+          [
+            0.49780612244897965,
+            0.795
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.6133673469387755,
+            0.74
+          ],
+          [
+            0.6478061224489796,
+            0.795
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.4633673469387755,
+            0.74
+          ],
+          [
+            0.6478061224489796,
+            0.795
+          ]
+        ],
+        "width": 4
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.49780612244897965,
+            0.795
+          ],
+          [
+            0.6478061224489796,
+            0.795
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.49780612244897965,
+            0.795
+          ],
+          [
+            0.5350000000000001,
+            0.85
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.6478061224489796,
+            0.795
+          ],
+          [
+            0.685,
+            0.85
+          ]
+        ],
+        "width": 5
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.49780612244897965,
+            0.795
+          ],
+          [
+            0.685,
+            0.85
+          ]
+        ],
+        "width": 4
+      },
+      {
+        "type": "line",
+        "color": "blue",
+        "points": [
+          [
+            0.5350000000000001,
+            0.85
+          ],
+          [
+            0.685,
+            0.85
+          ]
+        ],
+        "width": 7
+      },
+      {
+        "type": "line",
+        "color": "white",
+        "points": [
+          [
+            0.2,
+            0.08
+          ],
+          [
+            0.48,
+            0.08
+          ]
+        ],
+        "width": 12
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.71,
+            0.85
+          ],
+          [
+            0.91,
+            0.85
+          ]
+        ],
+        "width": 10
+      },
+      {
+        "type": "line",
+        "color": "gold",
+        "points": [
+          [
+            0.85,
+            0.8
+          ],
+          [
+            0.91,
+            0.85
+          ],
+          [
+            0.85,
+            0.9
+          ]
+        ],
+        "width": 9
+      }
+    ]
+  }
+}
