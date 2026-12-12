@@ -1,0 +1,98 @@
+name: Where gold could be · Sequential Gaussian simulation 4K60
+on:
+  push:
+    branches: [main]
+    paths: ['automation/sgs_film.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONUNBUFFERED: '1'
+  FILM: videos/sequential_gaussian_simulation
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            videos/sequential_gaussian_simulation
+            .github/workflows
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare renderer
+        run: |
+          if ! test -f /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf || ! test -f /usr/lib/x86_64-linux-gnu/libGL.so.1 || ! test -f /usr/lib/x86_64-linux-gnu/libEGL.so.1; then
+            sudo apt-get update
+            sudo apt-get install -y fonts-dejavu-core libgl1 libegl1
+          fi
+          python -m pip install -q -r "$FILM/requirements.txt"
+          g++ -std=c++17 -O3 -shared -fPIC "$FILM/depth.cpp" -o "$FILM/depth.so"
+      - name: Render independent frame interval
+        run: |
+          python "$FILM/model.py" "$FILM/data"
+          python "$FILM/render.py" chunk segment-${{ matrix.part }}.mp4 3840 ${{ matrix.part }} 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SGS-segment-${{ matrix.part }}
+          path: segment-*.mp4
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+      - name: Run scientific checks and deliver supporting material
+        if: matrix.part == 0
+        run: |
+          mkdir -p companion
+          git archive --format=zip --output=companion/source.zip HEAD "$FILM" .github/workflows/sgs-film.yml
+          cp "$FILM/"*.md "$FILM/SGS.srt" companion/
+          cp -r "$FILM/data" companion/
+          python "$FILM/render.py" preview companion/frames 1600
+      - uses: actions/upload-artifact@v4
+        if: matrix.part == 0
+        with:
+          name: SGS-data-and-preview-frames
+          path: companion/
+          retention-days: 30
+          if-no-files-found: error
+  master:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            videos/sequential_gaussian_simulation
+            .github/workflows
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: SGS-segment-*
+          path: shots
+          merge-multiple: true
+      - name: Join without re-encoding and check every presentation timestamp
+        run: |
+          pip install -q av==19.0.2 imageio-ffmpeg
+          ffmpeg=$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')
+          for i in $(seq 0 19); do echo "file shots/segment-$i.mp4" >> files.txt; done
+          "$ffmpeg" -v error -f concat -safe 0 -i files.txt -map 0:v -c copy -an -movflags +faststart SGS-picture-4K60.mp4
+          python "$FILM/verify.py" SGS-picture-4K60.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SGS-picture-4K60
+          path: SGS-picture-4K60.*
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error

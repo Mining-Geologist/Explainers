@@ -1,0 +1,607 @@
+1
+00:00:00,920 --> 00:00:04,462
+Look at these two maps of the same gold deposit.
+
+2
+00:00:04,480 --> 00:00:06,447
+Every measured grade agrees.
+
+3
+00:00:06,465 --> 00:00:10,682
+But watch the gap between those two samples.
+
+4
+00:00:10,700 --> 00:00:14,047
+On one map, a ribbon of high grade joins them.
+
+5
+00:00:14,065 --> 00:00:17,127
+On the other, the ribbon breaks.
+
+6
+00:00:17,145 --> 00:00:18,507
+Which map is wrong?
+
+7
+00:00:18,525 --> 00:00:22,622
+Let's build both, point by point, using sequential Gaussian simulation.
+
+8
+00:00:23,747 --> 00:00:26,754
+Look straight down at one horizontal slice.
+
+9
+00:00:26,772 --> 00:00:29,014
+The grid spacing is ten metres.
+
+10
+00:00:29,032 --> 00:00:32,434
+Those twenty white rings mark synthetic samples.
+
+11
+00:00:32,452 --> 00:00:36,914
+Treat them as exact point measurements in one geological domain.
+
+12
+00:00:36,932 --> 00:00:41,384
+A and B both exceed two grams of gold per tonne.
+
+13
+00:00:41,402 --> 00:00:45,069
+Is there a continuous route between them above that threshold?
+
+14
+00:00:46,197 --> 00:00:50,304
+First, we need a scale where a bell curve makes sense.
+
+15
+00:00:50,322 --> 00:00:52,509
+Most of these grades are small.
+
+16
+00:00:52,527 --> 00:00:56,429
+A few stretch way out to the right.
+
+17
+00:00:56,447 --> 00:00:58,599
+Let's sort all twenty, from the smallest to the largest.
+
+18
+00:00:58,617 --> 00:01:04,054
+For this example, each sample represents the same fraction of the population.
+
+19
+00:01:04,072 --> 00:01:08,279
+With clustered drilling, we'd first consider declustering weights.
+
+20
+00:01:09,413 --> 00:01:10,860
+Follow sample A.
+
+21
+00:01:10,878 --> 00:01:14,785
+Two point one five grams per tonne puts it in seventeenth place.
+
+22
+00:01:14,803 --> 00:01:18,635
+Its share of the distribution runs from eighty to eighty-five percent.
+
+23
+00:01:18,653 --> 00:01:19,645
+Take the middle.
+
+24
+00:01:19,663 --> 00:01:21,585
+That's seventeen minus a half, divided by twenty.
+
+25
+00:01:21,603 --> 00:01:28,885
+Now find the point on a standard normal curve with exactly eighty-two and a half percent of the area to its left.
+
+26
+00:01:30,013 --> 00:01:35,865
+That point, about zero point nine three five, is A's normal score.
+
+27
+00:01:35,883 --> 00:01:40,730
+B is nineteenth, so its score is about one point four four.
+
+28
+00:01:40,748 --> 00:01:42,810
+Repeat for every rank.
+
+29
+00:01:42,828 --> 00:01:46,080
+Each sample keeps its location and its order.
+
+30
+00:01:46,098 --> 00:01:47,735
+We've changed the scale.
+
+31
+00:01:47,753 --> 00:01:53,245
+A bell-shaped histogram alone doesn't prove joint Gaussian behaviour.
+
+32
+00:01:53,263 --> 00:01:55,995
+That's a modelling assumption we'll use from here on.
+
+33
+00:01:57,113 --> 00:02:01,210
+How quickly do scores change as we move through the rock?
+
+34
+00:02:01,228 --> 00:02:02,790
+Connect C to D.
+
+35
+00:02:02,808 --> 00:02:05,185
+Thirty metres east, ten north.
+
+36
+00:02:05,203 --> 00:02:09,900
+By Pythagoras, they're just over thirty-one and a half metres apart.
+
+37
+00:02:09,918 --> 00:02:14,905
+Subtract their scores, square the difference, and divide by two.
+
+38
+00:02:14,923 --> 00:02:21,505
+This one pair contributes about zero point seven three six to the experimental semivariogram.
+
+39
+00:02:22,630 --> 00:02:26,167
+Group pairs by distance, regardless of direction.
+
+40
+00:02:26,185 --> 00:02:32,297
+Our first populated bin goes from twenty-five metres up to, but excluding, thirty-five.
+
+41
+00:02:32,315 --> 00:02:33,442
+Six pairs land here.
+
+42
+00:02:33,460 --> 00:02:35,432
+Add their contributions and divide by six.
+
+43
+00:02:35,450 --> 00:02:39,622
+The result is about zero point three seven five.
+
+44
+00:02:39,640 --> 00:02:42,357
+Plot that at the mean distance.
+
+45
+00:02:42,375 --> 00:02:47,592
+Repeat for the other bins, counting each unordered pair once.
+
+46
+00:02:48,713 --> 00:02:50,215
+The dots are noisy.
+
+47
+00:02:50,233 --> 00:02:54,280
+We need a model that gives valid covariances at every distance.
+
+48
+00:02:54,298 --> 00:03:01,340
+We'll try a spherical curve, assume no nugget, and set the sill to one for our standard Gaussian model.
+
+49
+00:03:01,358 --> 00:03:05,275
+Until the range, the curve rises along this cubic.
+
+50
+00:03:05,293 --> 00:03:08,150
+Beyond the range, it stays flat.
+
+51
+00:03:08,168 --> 00:03:10,975
+Watch what happens as we change the range.
+
+52
+00:03:12,097 --> 00:03:18,044
+At each dot, square the vertical error and multiply by the number of pairs.
+
+53
+00:03:18,062 --> 00:03:21,829
+Sum those products and divide by the total pair count.
+
+54
+00:03:21,847 --> 00:03:27,004
+Of these seven candidate ranges, fifty metres gives the smallest error.
+
+55
+00:03:27,022 --> 00:03:28,919
+That's a choice for this lesson.
+
+56
+00:03:28,937 --> 00:03:34,399
+Twenty samples give us very little evidence about short distances or directional differences.
+
+57
+00:03:35,530 --> 00:03:36,822
+Now flip the curve.
+
+58
+00:03:36,840 --> 00:03:41,532
+For unit variance, covariance equals one minus the semivariogram.
+
+59
+00:03:41,550 --> 00:03:45,082
+At twenty metres it's zero point four three two.
+
+60
+00:03:45,100 --> 00:03:48,952
+At forty metres it's just zero point zero five six.
+
+61
+00:03:48,970 --> 00:03:52,807
+The rings show how far a sample can reach directly.
+
+62
+00:03:52,825 --> 00:03:56,032
+Beyond fifty metres, its covariance is zero.
+
+63
+00:03:57,163 --> 00:04:00,855
+Four hundred and five points are still unknown.
+
+64
+00:04:00,873 --> 00:04:07,025
+We'll start at Q, halfway between A and B, then visit P, ten metres north.
+
+65
+00:04:07,043 --> 00:04:09,655
+We'll shuffle every remaining point.
+
+66
+00:04:09,673 --> 00:04:14,500
+Choosing these first two makes the arithmetic manageable.
+
+67
+00:04:14,518 --> 00:04:23,895
+All the other observations are at least fifty metres from this whole group, so their weights here are exactly zero.
+
+68
+00:04:25,013 --> 00:04:29,030
+At Q, simple kriging gives us a conditional distribution.
+
+69
+00:04:29,048 --> 00:04:33,965
+Fill the diagonal with ones, because each score has unit variance.
+
+70
+00:04:33,983 --> 00:04:39,930
+The two off-diagonal entries describe A and B, forty metres apart.
+
+71
+00:04:39,948 --> 00:04:43,515
+The right side describes their distances to Q.
+
+72
+00:04:43,533 --> 00:04:47,185
+Both are twenty metres, so both weights must be equal.
+
+73
+00:04:48,313 --> 00:04:52,765
+Divide zero point four three two by one point zero five six.
+
+74
+00:04:52,783 --> 00:04:55,515
+Each weight is about zero point four zero nine.
+
+75
+00:04:55,533 --> 00:04:58,810
+Multiply by the two scores and add.
+
+76
+00:04:58,828 --> 00:05:00,450
+That's our conditional mean.
+
+77
+00:05:00,468 --> 00:05:02,450
+The weights needn't sum to one.
+
+78
+00:05:02,468 --> 00:05:08,215
+We're using a known mean of zero, so the remaining weight pulls the estimate toward zero.
+
+79
+00:05:09,347 --> 00:05:11,529
+How much room is there to be wrong?
+
+80
+00:05:11,547 --> 00:05:13,514
+Start with variance one.
+
+81
+00:05:13,532 --> 00:05:17,734
+Subtract each weight times its covariance with Q.
+
+82
+00:05:17,752 --> 00:05:22,469
+That leaves a variance of about zero point six four seven.
+
+83
+00:05:22,487 --> 00:05:24,439
+Take its square root.
+
+84
+00:05:24,457 --> 00:05:29,799
+The conditional standard deviation is about zero point eight zero four.
+
+85
+00:05:29,817 --> 00:05:32,392
+Stopping at the centre would give us an estimate.
+
+86
+00:05:32,410 --> 00:05:34,659
+Simulation goes one step further.
+
+87
+00:05:35,780 --> 00:05:38,012
+Draw a uniform random number.
+
+88
+00:05:38,030 --> 00:05:42,512
+With seed one hundred and two, this is our first draw after shuffling.
+
+89
+00:05:42,530 --> 00:05:46,077
+Find the matching quantile of a standard normal.
+
+90
+00:05:46,095 --> 00:05:49,757
+That's about one point one standard deviations above the centre.
+
+91
+00:05:49,775 --> 00:05:53,743
+Multiply by our conditional standard deviation, then add the mean.
+
+92
+00:05:53,761 --> 00:05:57,738
+Q gets a score of about one point eight five six.
+
+93
+00:05:57,756 --> 00:05:59,028
+Keep that value.
+
+94
+00:06:00,147 --> 00:06:03,109
+Now move north to P.
+
+95
+00:06:03,127 --> 00:06:05,799
+Before seeing Q, both samples sit the same distance away.
+
+96
+00:06:05,817 --> 00:06:09,924
+Using the same two equations gives this mean and variance.
+
+97
+00:06:09,942 --> 00:06:16,844
+Q and P are ten metres apart, so their starting covariance is zero point seven zero four.
+
+98
+00:06:16,862 --> 00:06:19,479
+Subtract the part they share through A and B.
+
+99
+00:06:19,497 --> 00:06:22,279
+What's left is their conditional covariance.
+
+100
+00:06:23,397 --> 00:06:26,934
+Divide that remaining covariance by Q's conditional variance.
+
+101
+00:06:26,952 --> 00:06:30,784
+That's the fraction of Q's surprise that carries over to P.
+
+102
+00:06:30,802 --> 00:06:33,604
+Our draw at Q was higher than expected.
+
+103
+00:06:33,622 --> 00:06:36,139
+Watch P's bell move right and tighten.
+
+104
+00:06:36,157 --> 00:06:39,329
+Its new centre is about one point three eight five.
+
+105
+00:06:39,347 --> 00:06:42,819
+Its standard deviation falls to about zero point seven.
+
+106
+00:06:43,947 --> 00:06:45,809
+Take a fresh uniform draw.
+
+107
+00:06:45,827 --> 00:06:52,279
+This one lands just below the middle, giving P a score of about one point three six five.
+
+108
+00:06:52,297 --> 00:06:59,424
+From here, every new point uses all twenty observations and every earlier simulated score.
+
+109
+00:06:59,442 --> 00:07:01,789
+Calculate, draw, remember.
+
+110
+00:07:01,807 --> 00:07:04,289
+The random numbers are independent.
+
+111
+00:07:04,307 --> 00:07:07,589
+The resulting rock grades are spatially connected.
+
+112
+00:07:08,713 --> 00:07:12,835
+When the last point is filled, we have one realization in Gaussian units.
+
+113
+00:07:12,853 --> 00:07:14,885
+Let's get back to grams per tonne.
+
+114
+00:07:14,903 --> 00:07:19,830
+Find Q's simulated score between the last two entries of our original table.
+
+115
+00:07:19,848 --> 00:07:23,770
+It's almost eighty percent of the way from one score to the next.
+
+116
+00:07:23,788 --> 00:07:26,375
+Move the same fraction between their grades.
+
+117
+00:07:26,393 --> 00:07:29,355
+That gives about five point three two grams per tonne.
+
+118
+00:07:30,480 --> 00:07:33,187
+Some draws fall outside the sample table.
+
+119
+00:07:33,205 --> 00:07:37,887
+At the low end, we'll scale grade with the remaining lower-tail probability.
+
+120
+00:07:37,905 --> 00:07:43,267
+At the high end, we'll add one point two grams per tonne for each extra score unit.
+
+121
+00:07:43,285 --> 00:07:45,337
+Those are explicit choices.
+
+122
+00:07:45,355 --> 00:07:47,207
+They affect extreme grades.
+
+123
+00:07:47,225 --> 00:07:51,022
+Every measured sample maps straight back to its original value.
+
+124
+00:07:52,147 --> 00:07:55,549
+Now clear only the simulated points.
+
+125
+00:07:55,567 --> 00:07:56,974
+Keep the samples, the transformation and the covariance model.
+
+126
+00:07:56,992 --> 00:07:59,599
+Change the seed.
+
+127
+00:07:59,617 --> 00:08:04,284
+Q comes out near one gram per tonne this time.
+
+128
+00:08:04,302 --> 00:08:06,429
+Both maps honour the data.
+
+129
+00:08:06,447 --> 00:08:07,714
+One has a high-grade connection.
+
+130
+00:08:07,732 --> 00:08:09,724
+The other doesn't.
+
+131
+00:08:09,742 --> 00:08:13,024
+A single realization can show a possible pattern.
+
+132
+00:08:13,042 --> 00:08:15,869
+It can't tell us how often that pattern occurs.
+
+133
+00:08:16,997 --> 00:08:18,709
+Run two hundred seeds.
+
+134
+00:08:18,727 --> 00:08:22,809
+At Q, one hundred and eleven grades reach two grams per tonne.
+
+135
+00:08:22,827 --> 00:08:25,074
+That's fifty-five and a half percent.
+
+136
+00:08:25,092 --> 00:08:28,834
+Count the same way at every point to make a probability map.
+
+137
+00:08:28,852 --> 00:08:32,764
+For a mean grade map, average after back transformation.
+
+138
+00:08:32,782 --> 00:08:36,329
+Reversing those two operations can give a very different answer.
+
+139
+00:08:37,463 --> 00:08:38,530
+A final check.
+
+140
+00:08:38,548 --> 00:08:41,290
+The hard data must match in every map.
+
+141
+00:08:41,308 --> 00:08:46,470
+Across many runs, the scores at Q should approach the predicted mean and variance.
+
+142
+00:08:46,488 --> 00:08:50,150
+With only two hundred draws, expect some scatter.
+
+143
+00:08:50,168 --> 00:08:52,285
+And look at the maps themselves.
+
+144
+00:08:52,303 --> 00:08:57,295
+A probability at one point can't tell us whether an entire route connects.
+
+145
+00:08:58,430 --> 00:09:00,697
+So let's ask our original question directly.
+
+146
+00:09:00,715 --> 00:09:03,007
+In each realization, start at A.
+
+147
+00:09:03,025 --> 00:09:07,097
+Travel only through points grading at least two grams per tonne.
+
+148
+00:09:07,115 --> 00:09:10,747
+Move north, south, east or west.
+
+149
+00:09:10,765 --> 00:09:12,367
+Can we reach B?
+
+150
+00:09:12,385 --> 00:09:15,952
+In one hundred and ten of our two hundred maps, we can.
+
+151
+00:09:15,970 --> 00:09:21,277
+That's fifty-five percent, conditional on this grid, these data and this model.
+
+152
+00:09:21,295 --> 00:09:24,332
+The uncertainty was in the space between the samples.
