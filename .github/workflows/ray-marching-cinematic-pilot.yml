@@ -1,0 +1,43 @@
+name: Cinematic ray marching benchmark (download only)
+on:
+  push:
+    branches: [main]
+    paths: ['automation/cinematic_pilots/ray_marching.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pillow skia-python av
+      - name: Render computed cinematic preview
+        run: |
+          cd videos/ray_marching_cinematic_pilot
+          python render.py --width 720 --fps 30
+          ffprobe -v error -show_format -show_streams -of json output/Ray_Marching_Cinematic_Pilot.mp4 > output/video-info.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          f=json.loads(Path('output/video-info.json').read_text())
+          assert len(f['streams'])==1
+          s=f['streams'][0];assert (s['width'],s['height'])==(720,1280)
+          assert abs(float(f['format']['duration'])-72)<.2
+          assert s['codec_type']=='video'
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cinematic-Ray-Marching-Preview
+          path: videos/ray_marching_cinematic_pilot/output/
+          if-no-files-found: error
+          retention-days: 30
