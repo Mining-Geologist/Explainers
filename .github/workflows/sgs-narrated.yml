@@ -1,0 +1,37 @@
+name: SGS narrated film · 4K60 stereo download
+on:
+  push:
+    branches: ['delivery/sgs-narrated-4k60']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  narrated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: delivery/sgs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48915983393
+          name: SGS-picture-4K60
+          path: picture
+      - name: Assemble the film and verify its checksum and stereo narration
+        run: |
+          pip install -q av==19.0.2
+          cat delivery/sgs/part-* > sgs-video.patch
+          python delivery/sgs/build_voice.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SGS-Narrated-4K60
+          path: SGS-Narrated-4K60.mp4
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 90
