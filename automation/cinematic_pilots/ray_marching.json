@@ -1,5 +1,7 @@
 {
   "topic": "ray_marching_cinematic_pilot",
   "visibility": "download_only",
-  "purpose": "original non-Manim rendering benchmark"
+  "purpose": "original non-Manim rendering benchmark",
+  "revision": 2,
+  "reason": "Install libEGL/libGL and fonts, pin renderer dependencies, preflight native imports"
 }
